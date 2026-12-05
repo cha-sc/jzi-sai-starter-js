@@ -1,0 +1,108 @@
+client:
+  name: "Broward County"
+  sourceUrl: "https://www.broward.org/"
+  extractedAt: "2026-12-04"
+  extractedBy: "demo harness (site scrape + SE snapshot) and the CTO's design direction"
+
+colors:
+  primary: "#003b5c"
+  primaryForeground: "#ffffff"
+  secondary: "#19a9ff"
+  secondaryForeground: "#00263d"
+  accent: "#8bcdf5"
+  accentForeground: "#00263d"
+  background: "#eef3f8"
+  foreground: "#0b1f2e"
+  muted: "#e3ebf3"
+  mutedForeground: "#4a5f72"
+  headerBackground: "#003b5c"
+  headerForeground: "#ffffff"
+  footerBackground: "#00304c"
+  footerForeground: "#ffffff"
+  border: "#ffffff80"
+  ring: "#19a9ff"
+  extra: []
+
+typography:
+  headingFamily: "Inter"
+  headingWeight: "650"
+  bodyFamily: "Inter"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+  scale:
+    hero: "clamp(2.5rem, 5vw, 4rem)"
+    h1: "2.5rem"
+    h2: "2rem"
+    h3: "1.375rem"
+    body: "1.0625rem"
+    small: "0.875rem"
+  headingTransform: "none"
+  letterSpacing: "-0.01em"
+  lineHeight: "1.5"
+
+spacing:
+  density: "airy"
+  sectionGap: "5rem"
+  containerMaxWidth: "1200px"
+  containerPadding: "1.5rem"
+
+shape:
+  borderRadius: "24px"
+  buttonRadius: "999px"
+  cardRadius: "24px"
+  imageRadius: "24px"
+  shadowStyle: "soft, wide, low-opacity (0 10px 40px rgba(0, 59, 92, 0.12))"
+  borderStyle: "1px translucent white hairline"
+
+tone:
+  overall: "calm, consumer-grade, trustworthy; Apple and Samsung style rows of cards on a soft gradient"
+  colorMode: "light"
+  contrast: "high text contrast on frosted surfaces"
+  imagery: "soft gradients; no stock photography unless supplied"
+  heroStyle: "large headline over a navy-to-sky gradient with a frosted glass panel"
+  cardStyle: "frosted glass cards (translucent white, backdrop blur, hairline border, large radius)"
+  navStyle: "the live broward.org header: navy bar, white text, MENU and SEARCH buttons"
+
+siteThemeScss: |
+  body.site-broward-county, .site-broward-county {
+    --text-body: #0b1f2e;
+    --text-body-inverted: #ffffff;
+    --text-colored: #003b5c;
+    --text-footer: #ffffff;
+    --text-accent: #0a78b8;
+    --bg-body: #eef3f8;
+    --bg-footer: #00304c;
+    --bg-main: #f6f9fc;
+    --bg-main-alt: #e3ebf3;
+    --bg-color: #dcecf7;
+    --bg-saturated: #003b5c;
+    --bg-accent: #19a9ff;
+    --border-color: rgba(255, 255, 255, 0.55);
+    --hr-color: #c8d6e3;
+    --roundness: 24px;
+  }
+  body.site-broward-county.dark, .dark .site-broward-county {
+    --text-body: #eaf2f9;
+    --text-body-inverted: #0b1f2e;
+    --text-colored: #8bcdf5;
+    --text-footer: #ffffff;
+    --text-accent: #8bcdf5;
+    --bg-body: #06141f;
+    --bg-footer: #00304c;
+    --bg-main: #0a1d2c;
+    --bg-main-alt: #0f2a3f;
+    --bg-color: #123650;
+    --bg-saturated: #19a9ff;
+    --bg-accent: #8bcdf5;
+    --border-color: rgba(255, 255, 255, 0.18);
+    --hr-color: #1d3f58;
+    --roundness: 24px;
+  }
+
+extraction:
+  confidence: "medium"
+  method: "Header and footer colours measured from the SE's broward.org snapshot; body theme set from the CTO's glass, rows and cards direction, not from the live site"
+  notes:
+    - "broward.org uses a proprietary font (atcArquette); Inter is the substitute"
+    - "Glass effect is a style layer on the new components (translucent white, backdrop blur); the base app variables carry the colours"

@@ -1,0 +1,224 @@
+// Broward County header chrome (from SE screenshots). Eyebrow stays clipped — live site has no eyebrow band.
+$broward-header-bg: #003b5c;
+$broward-pencil: rgba(139, 205, 245, 0.55);
+$broward-header-h: 66px;
+
+.component.eyebrow.variant-broward-county {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.site-broward-county {
+  #header {
+    border-bottom: 1px solid $broward-pencil;
+  }
+
+  #footer {
+    border-top: 1px solid $broward-pencil;
+  }
+}
+
+.component.header.variant-broward-county {
+  background: $broward-header-bg;
+  min-height: $broward-header-h;
+  padding: 0;
+  width: 100%;
+
+  .broward-header {
+    display: flex;
+    align-items: stretch;
+    min-height: $broward-header-h;
+    width: 100%;
+  }
+
+  .broward-header__cell {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    min-height: $broward-header-h;
+    border-right: 1px solid $broward-pencil;
+  }
+
+  .broward-header__logo {
+    padding: 0 18px;
+
+    a {
+      display: flex;
+      align-items: center;
+      line-height: 0;
+    }
+
+    img {
+      max-width: 169px;
+      max-height: 52px;
+      width: auto;
+      height: auto;
+    }
+  }
+
+  .broward-header__tools {
+    gap: 14px;
+    padding: 0 18px;
+    color: #fff;
+  }
+
+  .broward-header__weather {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #c5d5e0;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    span {
+      color: #fff;
+    }
+  }
+
+  .broward-header__a11y {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1;
+    white-space: nowrap;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  .broward-header__a11y-sep {
+    opacity: 0.7;
+    font-weight: 300;
+  }
+
+  .broward-header__a11y-lang {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .broward-header__spacer {
+    flex: 1 1 auto;
+    border-right: 1px solid $broward-pencil;
+    min-width: 1rem;
+  }
+
+  .broward-header__search {
+    padding: 0 18px;
+  }
+
+  .broward-header__search-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  .broward-header__menu {
+    border-right: 0;
+    padding: 0 8px 0 4px;
+    position: relative;
+  }
+}
+
+.component.navigation.variant-broward-county {
+  width: auto;
+  margin: 0;
+
+  .broward-menu {
+    position: relative;
+  }
+
+  .broward-menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: $broward-header-h;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .broward-menu__icon {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 18px;
+
+    span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #fff;
+      border-radius: 1px;
+    }
+  }
+
+  .broward-menu__panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 40;
+    min-width: 220px;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    background: $broward-header-bg;
+    border: 1px solid $broward-pencil;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+
+    li a {
+      display: block;
+      padding: 0.65rem 1.1rem;
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      white-space: nowrap;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .component.header.variant-broward-county {
+    .broward-header__tools,
+    .broward-header__search {
+      display: none;
+    }
+
+    .broward-header__spacer {
+      border-right: 0;
+    }
+  }
+}

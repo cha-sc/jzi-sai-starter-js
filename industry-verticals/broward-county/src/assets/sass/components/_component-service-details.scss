@@ -1,0 +1,51 @@
+.site-broward-county {
+  .service-details {
+    padding: 3rem 0;
+
+    &__hero {
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      background:
+        linear-gradient(135deg, rgba(0, 59, 92, 0.9), rgba(25, 169, 255, 0.55)),
+        rgba(255, 255, 255, 0.2);
+      color: var(--text-body-inverted);
+
+      .service-details__title,
+      .service-details__summary,
+      .service-details__status {
+        color: var(--text-body-inverted);
+      }
+    }
+
+    &__status {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      margin-bottom: 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    &__title {
+      margin-bottom: 0.75rem;
+    }
+
+    &__summary {
+      max-width: 42rem;
+      margin-bottom: 1.25rem;
+      font-size: 1.125rem;
+    }
+
+    &__card {
+      height: 100%;
+      padding: 1.5rem;
+
+      h2 {
+        color: var(--text-colored);
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+}
