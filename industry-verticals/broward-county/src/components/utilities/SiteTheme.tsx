@@ -8,6 +8,7 @@ export function SiteTheme({ siteName }: { siteName: string | undefined }): JSX.E
     const themeClass = getSiteThemeClass(siteName);
 
     document.body.classList.add(themeClass);
+    document.body.classList.remove('dark');
 
     return () => {
       document.body.classList.remove(themeClass);
