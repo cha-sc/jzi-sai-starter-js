@@ -12,6 +12,10 @@ interface LayoutProps {
 export interface RouteFields {
   [key: string]: unknown;
   Title?: Field;
+  Question?: Field;
+  Answer?: Field;
+  Image?: Field;
+  QuestionCategory?: Field;
 }
 
 const Layout = ({ page }: LayoutProps): JSX.Element => {

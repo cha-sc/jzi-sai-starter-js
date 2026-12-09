@@ -1,0 +1,38 @@
+.site-broward-county {
+  .faq-details {
+    padding: 2.5rem 0;
+
+    &__panel {
+      padding: 2rem;
+      max-width: 48rem;
+    }
+
+    &__category {
+      margin: 0 0 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-accent);
+    }
+
+    &__question {
+      margin: 0 0 1.25rem;
+      color: var(--text-colored);
+    }
+
+    &__image {
+      margin-bottom: 1.25rem;
+
+      img {
+        width: 100%;
+        height: auto;
+        border-radius: 0.5rem;
+      }
+    }
+
+    &__answer {
+      color: var(--text-body);
+    }
+  }
+}

@@ -2312,6 +2312,125 @@ components:
   notes: 
     - "Context item resolver {6CCCBCDE-5E95-44E4-AE66-CFE7D3A0589E}."
 
+- name: "FaqDetails"
+  kind: "context-only"
+  category: "Page Content"
+  status: "complete"
+  createdAt: "2026-05-09T00:00:00Z"
+  updatedAt: "2026-05-09T00:00:00Z"
+  react:
+    filePath: "src/components/pagecontent/FaqDetails.tsx"
+    componentMapKey: "FaqDetails"
+    variants:
+      - "Default"
+      - "BrowardCounty"
+  templates:
+    datasource: null
+    folder: null
+    renderingParams:
+      name: "Default"
+      path: "/sitecore/templates/Project/Financial/Components/Rendering Parameters/Default"
+      itemId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+      baseTemplatesSet: true
+  datasourceFolder: null
+  rendering:
+    name: "FaqDetails"
+    path: "/sitecore/layout/Renderings/Project/Broward County/FaqDetails"
+    itemId: "{370FEF19-70BD-42D4-A4D1-48D65BBF0D23}"
+    componentName: "FaqDetails"
+    datasourceTemplatePath: ""
+    datasourceLocationQuery: ""
+    parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+    componentQuery: ""
+    addFieldEditorButton: "1"
+    registeredInAvailableRenderings: true
+  headlessVariants:
+    containerPath: "/sitecore/content/Broward County/browardcounty/Presentation/Headless Variants/FaqDetails"
+    containerId: "{F4EC918D-FD19-4FF0-8E35-444DD92A88B6}"
+    variants:
+      - { name: "Default", itemId: "{B31D76FC-D832-4A78-B821-7A2BB36259FE}" }
+      - { name: "BrowardCounty", itemId: "{5AC8299E-1CE5-413A-BAB5-2ED2C2450514}" }
+  verification:
+    checkedAt: "2026-05-09T00:00:00Z"
+    passed:
+      - "Rendering item found"
+      - "Registered in Available Renderings"
+      - "Headless Variants container"
+    failed: []
+    pendingManual: []
+  notes:
+    - "Reads FAQ Page route fields Question, Answer, Image, QuestionCategory."
+
+- name: "FaqListing"
+  kind: "context-only"
+  category: "Page Content"
+  status: "complete"
+  createdAt: "2026-05-09T00:00:00Z"
+  updatedAt: "2026-05-09T00:00:00Z"
+  react:
+    filePath: "src/components/pagecontent/FaqListing.tsx"
+    componentMapKey: "FaqListing"
+    variants:
+      - "Default"
+      - "BrowardCounty"
+  templates:
+    datasource: null
+    folder: null
+    renderingParams:
+      name: "Default"
+      path: "/sitecore/templates/Project/Financial/Components/Rendering Parameters/Default"
+      itemId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+      baseTemplatesSet: true
+  datasourceFolder: null
+  rendering:
+    name: "FaqListing"
+    path: "/sitecore/layout/Renderings/Project/Broward County/FaqListing"
+    itemId: "{940FCD70-DAB1-4290-B273-C650016D98F8}"
+    componentName: "FaqListing"
+    datasourceTemplatePath: ""
+    datasourceLocationQuery: ""
+    parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+    componentQuery: "query FaqListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { Title: field(name: \"Title\") { jsonValue } children(first: 20) { results { id name url { path } Question: field(name: \"Question\") { jsonValue } Answer: field(name: \"Answer\") { jsonValue } Image: field(name: \"Image\") { jsonValue } QuestionCategory: field(name: \"QuestionCategory\") { jsonValue } } } } }"
+    addFieldEditorButton: "1"
+    registeredInAvailableRenderings: true
+  headlessVariants:
+    containerPath: "/sitecore/content/Broward County/browardcounty/Presentation/Headless Variants/FaqListing"
+    containerId: "{9E86DA82-D6E9-4817-98C1-6692E6EC9A5E}"
+    variants:
+      - { name: "Default", itemId: "{F6E55237-B2D4-466F-80B2-B5D11A953E8C}" }
+      - { name: "BrowardCounty", itemId: "{04888ABC-E230-47FF-A969-EF6DF8AEAB06}" }
+  verification:
+    checkedAt: "2026-05-09T00:00:00Z"
+    passed:
+      - "Rendering item found"
+      - "Registered in Available Renderings"
+      - "ComponentQuery set"
+      - "Headless Variants container"
+    failed: []
+    pendingManual: []
+  notes:
+    - "Groups FAQ Page children by QuestionCategory taxonomy (Eligibility, Scope, Process)."
+
+pageTemplates:
+  - name: "FAQ Page"
+    path: "/sitecore/templates/Project/Broward County/Pages/FAQ Page"
+    itemId: "{A5460253-063F-4863-9052-25785674C609}"
+    baseTemplate: "{241A14D2-94BE-43E1-8797-1185C2CEC284}"
+    fields:
+      - { name: "Question", type: "Single-Line Text", itemId: "{79676DC2-AA6D-494F-A01A-1B6A12BC3BBB}" }
+      - { name: "Answer", type: "Rich Text", itemId: "{C5469078-2A5F-4FBC-9CFE-E8D9F3365B2F}" }
+      - { name: "Image", type: "Image", itemId: "{E98E4869-0928-4E15-BA44-CB0C3451039F}" }
+      - { name: "QuestionCategory", type: "Droplink", itemId: "{9F74BCEF-631D-458D-9955-4FFD2A7A1867}", source: "/sitecore/content/Broward County/browardcounty/Data/Tags/FAQ Categories" }
+    standardValuesId: "{95B3E751-1AD0-4F05-A0FE-4E2804ECFDFE}"
+    insertOptionsOn: "{BC6D8FCB-2A9E-4877-B309-F1E655D69D8A}"
+    taxonomy:
+      folder: "/sitecore/content/Broward County/browardcounty/Data/Tags/FAQ Categories"
+      folderId: "{8C815B2B-4D71-4070-9E1C-34A94DEA85A5}"
+      tags:
+        - { name: "Eligibility", itemId: "{A7FCBBEA-53DE-4596-BB60-9F2A998C56D7}" }
+        - { name: "Scope", itemId: "{A069C544-891B-4FC3-8E16-6ADAE511234F}" }
+        - { name: "Process", itemId: "{B729195C-8D71-413B-A5C7-4816E6BA1F79}" }
+
 lookups:
   - path: "/sitecore/content/Financial/ProsperaFinancial/Data"
     itemId: "{5C48BD53-E997-45FC-B318-672CFA349BB3}"
