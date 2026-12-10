@@ -2313,7 +2313,7 @@ components:
     - "Context item resolver {6CCCBCDE-5E95-44E4-AE66-CFE7D3A0589E}."
 
 - name: "FaqHighlights"
-  kind: "list"
+  kind: "context-only"
   category: "Page Content"
   status: "complete"
   createdAt: "2026-05-10T00:00:00Z"
@@ -2325,12 +2325,8 @@ components:
       - "Default"
       - "BrowardCounty"
   templates:
-    datasource:
-      name: "FaqSet"
-      path: "/sitecore/templates/Project/Broward County/Components/FaqSet"
-      note: "Reuses FaqSet Title/Intro datasource template"
-    folder:
-      name: "FaqSet Folder"
+    datasource: null
+    folder: null
     renderingParams:
       name: "Default"
       path: "/sitecore/templates/Project/Financial/Components/Rendering Parameters/Default"
@@ -2341,10 +2337,11 @@ components:
     path: "/sitecore/layout/Renderings/Project/Broward County/FaqHighlights"
     itemId: "{84268F3E-A2E9-4EB0-BABF-F1F390FFB433}"
     componentName: "FaqHighlights"
-    datasourceTemplatePath: "/sitecore/templates/Project/Broward County/Components/FaqSet"
-    datasourceLocationQuery: "query:$site/*[@@name='Data']/*[@@templatename='FaqSet Folder']|query:$sharedSites/*[@@name='Data']/*[@@templatename='FaqSet Folder']"
+    datasourceTemplatePath: ""
+    datasourceLocationQuery: ""
     parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
-    componentQuery: "query FaqHighlights($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { Title: field(name: \"Title\") { jsonValue } Intro: field(name: \"Intro\") { jsonValue } } faqRoot: item(path: \"/sitecore/content/Broward County/browardcounty/Home/faq\", language: $language) { children(first: 25) { results { id name url { path } Question: field(name: \"Question\") { jsonValue } Answer: field(name: \"Answer\") { jsonValue } Highlight: field(name: \"Highlight\") { jsonValue } } } } }"
+    componentQuery: "query FaqHighlights($datasource: String!, $language: String!) { datasource: item(path: $datasource, language: $language) { Title: field(name: \"Title\") { value } children(first: 15) { results { id name url { path } Question: field(name: \"Question\") { value } Answer: field(name: \"Answer\") { value } Highlight: field(name: \"Highlight\") { value } QuestionCategory: field(name: \"QuestionCategory\") { value } } } } }"
+    dataSource: "{BC6D8FCB-2A9E-4877-B309-F1E655D69D8A}"
     addFieldEditorButton: "1"
     registeredInAvailableRenderings: true
   headlessVariants:
@@ -2358,13 +2355,17 @@ components:
     passed:
       - "Rendering item found"
       - "Registered in Available Renderings"
-      - "ComponentQuery set"
+      - "Fixed Data source Home/faq (no author picker)"
+      - "ComponentQuery resolves (value fields, Title + Answer, first:15)"
       - "Headless Variants container"
+      - "Removed from FAQ Category Design styles (FaqSet only)"
       - "Highlight checkbox on FAQ Page"
     failed: []
     pendingManual: []
   notes:
-    - "Filters Home/faq children where Highlight checkbox is checked; no per-item datasource selection."
+    - "Same UX as FaqListing (accordion + category groups) but only Highlight=true FAQ Page children."
+    - "Header shows Title + See all FAQs → /faq (Home/faq)."
+    - "No FAQ Category Design style; GraphQL value fields + first:15 keep Edge complexity down on home."
     - "FAQ Page Highlight field {CF4DF301-5033-445D-8927-73653B5504BA}."
 
 - name: "FaqDetails"

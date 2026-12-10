@@ -6,14 +6,43 @@
       padding: 2rem;
     }
 
-    &__title {
-      color: var(--text-colored);
-      margin-bottom: 0.5rem;
+    &__header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      margin-bottom: 1.5rem;
     }
 
-    &__intro {
-      margin-bottom: 1.25rem;
-      color: var(--text-body);
+    &__title {
+      margin: 0;
+      color: var(--text-colored);
+    }
+
+    &__see-all {
+      color: var(--text-accent);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+
+    &__group {
+      margin-bottom: 2rem;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__group-title {
+      margin: 0 0 0.75rem;
+      font-size: 1.15rem;
+      color: var(--text-accent);
     }
 
     &__list {
@@ -61,8 +90,9 @@
       }
     }
 
-    &__source {
+    &__link {
       margin-top: 0.75rem;
+      font-size: 0.9rem;
 
       a {
         color: var(--text-accent);
@@ -72,7 +102,7 @@
 
     &__empty {
       color: var(--text-body);
-      font-style: italic;
+      opacity: 0.8;
     }
   }
 }
