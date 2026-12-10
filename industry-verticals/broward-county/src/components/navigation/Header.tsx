@@ -56,7 +56,7 @@ export const WithLogoImage = (props: HeaderProps): JSX.Element => {
 };
 
 // harness:header-kit:start Header BrowardCounty
-/* BrowardCounty: broward.org chrome — logo | weather+a11y | SEARCH | MENU, with pencil-line dividers. Mega menu not built. */
+/* BrowardCounty: broward.org chrome — logo | weather+a11y | SEARCH | MENU; roll-down nav from Navigation variant. */
 export const BrowardCounty = (props: HeaderProps): JSX.Element => {
   const id = props.params.RenderingIdentifier;
   const sxaStyles = `${props.params?.styles || ''}`;

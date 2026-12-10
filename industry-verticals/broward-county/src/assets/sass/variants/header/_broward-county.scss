@@ -15,6 +15,7 @@ $broward-header-h: 66px;
 .site-broward-county {
   #header {
     border-bottom: 1px solid $broward-pencil;
+    overflow: visible;
   }
 
   #footer {
@@ -23,6 +24,7 @@ $broward-header-h: 66px;
 }
 
 .component.header.variant-broward-county {
+  position: relative;
   background: $broward-header-bg;
   min-height: $broward-header-h;
   padding: 0;
@@ -147,16 +149,19 @@ $broward-header-h: 66px;
   .broward-header__menu {
     border-right: 0;
     padding: 0 8px 0 4px;
-    position: relative;
+    /* static so the roll-down panel positions against the header, full width */
+    position: static;
   }
 }
 
 .component.navigation.variant-broward-county {
+  /* Don't trap the roll-down inside the narrow MENU cell */
+  position: static;
   width: auto;
   margin: 0;
 
   .broward-menu {
-    position: relative;
+    position: static;
   }
 
   .broward-menu__toggle {
@@ -173,6 +178,10 @@ $broward-header-h: 66px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     cursor: pointer;
+
+    .broward-menu.is-open & {
+      background: rgba(255, 255, 255, 0.08);
+    }
   }
 
   .broward-menu__icon {
@@ -188,32 +197,86 @@ $broward-header-h: 66px;
       width: 100%;
       background: #fff;
       border-radius: 1px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
   }
 
-  .broward-menu__panel {
-    position: absolute;
-    top: 100%;
+  .broward-menu.is-open .broward-menu__icon {
+    span:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+  }
+
+  /*
+   * Full-page roll-down: fixed to the viewport under #header.
+   * --broward-nav-top is set from the Navigation component when open.
+   */
+  .broward-menu__panel-wrap {
+    position: fixed;
+    left: 0;
     right: 0;
-    z-index: 40;
-    min-width: 220px;
-    margin: 0;
-    padding: 0.5rem 0;
-    list-style: none;
+    top: var(--broward-nav-top, #{$broward-header-h});
+    width: 100%;
+    z-index: 200;
+    overflow: hidden;
+    max-height: 0;
+    border-bottom: 0 solid $broward-pencil;
     background: $broward-header-bg;
-    border: 1px solid $broward-pencil;
+    box-shadow: none;
+    transition: max-height 0.35s ease, box-shadow 0.35s ease, border-bottom-width 0.35s ease;
+  }
+
+  .broward-menu.is-open .broward-menu__panel-wrap {
+    max-height: 7rem;
+    border-bottom-width: 1px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
 
-    li a {
-      display: block;
-      padding: 0.65rem 1.1rem;
+  .broward-menu__panel {
+    display: grid;
+    grid-template-columns: repeat(var(--broward-nav-count, 2), minmax(0, 1fr));
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-height: 4.5rem;
+
+    li {
+      border-right: 1px solid $broward-pencil;
+
+      &:last-child {
+        border-right: 0;
+      }
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      min-height: 4.5rem;
+      padding: 1rem 1.25rem;
       color: #fff;
+      text-align: center;
       text-decoration: none;
-      font-size: 15px;
-      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
 
-      &:hover {
+      &:hover,
+      &:focus-visible {
         background: rgba(255, 255, 255, 0.08);
+        outline: none;
       }
     }
   }
@@ -228,6 +291,25 @@ $broward-header-h: 66px;
 
     .broward-header__spacer {
       border-right: 0;
+    }
+  }
+
+  .component.navigation.variant-broward-county {
+    .broward-menu.is-open .broward-menu__panel-wrap {
+      max-height: min(70vh, 24rem);
+    }
+
+    .broward-menu__panel {
+      grid-template-columns: 1fr;
+
+      li {
+        border-right: 0;
+        border-bottom: 1px solid $broward-pencil;
+
+        &:last-child {
+          border-bottom: 0;
+        }
+      }
     }
   }
 }

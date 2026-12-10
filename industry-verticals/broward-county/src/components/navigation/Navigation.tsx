@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useRef, useState, JSX } from 'react';
+import React, { useCallback, useEffect, useRef, useState, JSX } from 'react';
 import { Link, LinkField, Text, TextField, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { useRouter } from 'next/navigation';
 
@@ -213,19 +213,57 @@ const getLinkTitle = (props: NavigationProps): string | undefined => {
 };
 
 // harness:header-kit:start Navigation BrowardCounty
-/* BrowardCounty: MENU control + flat top-level links (no mega-menu overlay). */
+/* BrowardCounty: MENU toggles a full-width roll-down of top-level nav pages (SXA filter applied). */
+const isNavItem = (value: unknown): value is Fields => {
+  if (!value || typeof value !== 'object') return false;
+  const item = value as Fields;
+  return Boolean(item.Id || item.Href || item.DisplayName);
+};
+
+/** Top-level items from the Navigation contents resolver (same shape as Default). */
+const topLevelItems = (fields: Fields | Record<string, Fields> | undefined): Fields[] =>
+  Object.values(fields || {}).filter(isNavItem);
+
 export const BrowardCounty = (props: NavigationProps): JSX.Element => {
   const id = props.params?.RenderingIdentifier;
   const styles = `${props.params?.Styles ?? ''} variant-broward-county`.trim();
   const [open, setOpen] = useState(false);
-  const children = Array.isArray(props.fields?.Children) ? props.fields.Children : [];
+  const { page } = useSitecore();
+  const items = topLevelItems(props.fields as unknown as Record<string, Fields>);
+
+  // Pin the fixed roll-down just under #header so it always spans the viewport.
+  useEffect(() => {
+    if (!open) return;
+
+    const syncTop = () => {
+      const header = document.getElementById('header');
+      const bottom = header?.getBoundingClientRect().bottom ?? 66;
+      document.documentElement.style.setProperty('--broward-nav-top', `${Math.round(bottom)}px`);
+    };
+
+    syncTop();
+    window.addEventListener('resize', syncTop);
+    window.addEventListener('scroll', syncTop, { passive: true });
+    return () => {
+      window.removeEventListener('resize', syncTop);
+      window.removeEventListener('scroll', syncTop);
+    };
+  }, [open]);
+
+  if (!items.length) {
+    return (
+      <div className={`component navigation ${styles}`} id={id || undefined}>
+        <div className="component-content">[Navigation]</div>
+      </div>
+    );
+  }
 
   return (
     <div className={`component navigation ${styles}`} id={id || undefined}>
-      <nav className="broward-menu" aria-label="Main">
+      <nav className={`broward-menu${open ? ' is-open' : ''}`} aria-label="Main">
         <button
           type="button"
-          className={`broward-menu__toggle${open ? ' is-open' : ''}`}
+          className="broward-menu__toggle"
           aria-expanded={open}
           aria-controls="broward-menu-panel"
           onClick={() => setOpen((v) => !v)}
@@ -237,25 +275,28 @@ export const BrowardCounty = (props: NavigationProps): JSX.Element => {
           </span>
           <span className="broward-menu__label">MENU</span>
         </button>
-        {open && (
-          <ul id="broward-menu-panel" className="broward-menu__panel">
-            {children.map((child, i) => {
+        <div className="broward-menu__panel-wrap" id="broward-menu-panel">
+          <ul className="broward-menu__panel" style={{ ['--broward-nav-count' as string]: items.length }}>
+            {items.map((item, i) => {
               const itemProps = {
-                fields: child,
+                fields: item,
                 handleClick: () => setOpen(false),
                 relativeLevel: 1,
               } as NavigationProps;
-              const link = getLinkField(itemProps);
               return (
-                <li key={child.Id || child.Href || i}>
-                  <Link field={link} onClick={() => setOpen(false)}>
+                <li key={item.Id || item.Href || i}>
+                  <Link
+                    field={getLinkField(itemProps)}
+                    editable={page.mode.isEditing}
+                    onClick={() => setOpen(false)}
+                  >
                     {getNavigationText(itemProps)}
                   </Link>
                 </li>
               );
             })}
           </ul>
-        )}
+        </div>
       </nav>
     </div>
   );
