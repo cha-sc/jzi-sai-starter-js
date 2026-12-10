@@ -2418,6 +2418,7 @@ components:
   notes:
     - "Context component: ComponentQuery uses $contextItem (current FAQ Page) as datasource; React gates on useSitecore route.itemId. No authored DS required (same pattern as ServicesListing)."
     - "Reads Question, Answer, Image, QuestionCategory (and Title fallback for the question heading)."
+    - "Placed via Partial Designs/FAQ on Page Designs/FAQ — page layouts must not also place FaqDetails (duplicates removed 2026-05-10)."
 
 - name: "FaqListing"
   kind: "context-only"
@@ -2584,6 +2585,7 @@ pageTemplates:
     notes:
       - "TemplatesMapping already mapped Service Page → Page Designs/Service; __Standard Values had still pointed at generic Page Designs/Page, so inserts inherited the wrong design."
       - "SV Page Design updated to Service (Partial Designs/Service with ServiceDetails + FaqListing). Existing service pages updated to match."
+      - "Page-level ServiceDetails + FaqListing removed from heart-screening and cancer-screening (duplicates of the Service partial)."
     pages:
       - { name: "heart-screening", itemId: "{FA9C1C5E-C3E0-4630-BA6A-B5C5EE2C0CBB}", path: "/Home/services/heart-screening" }
       - { name: "cancer-screening", itemId: "{0CB88F68-1A8D-4CB7-834E-F844BDD98AEF}", path: "/Home/services/cancer-screening" }
