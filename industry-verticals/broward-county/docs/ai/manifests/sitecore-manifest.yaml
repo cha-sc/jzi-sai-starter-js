@@ -2467,6 +2467,69 @@ components:
   notes:
     - "Groups FAQ Page children by QuestionCategory taxonomy (Eligibility, Scope, Process)."
 
+- name: "ServicesListing"
+  kind: "context-only"
+  category: "Page Content"
+  status: "complete"
+  createdAt: "2026-05-10T00:00:00Z"
+  updatedAt: "2026-05-10T00:00:00Z"
+  react:
+    filePath: "src/components/pagecontent/ServicesListing.tsx"
+    componentMapKey: "ServicesListing"
+    variants:
+      - "Default"
+      - "BrowardCounty"
+  templates:
+    datasource: null
+    folder: null
+    renderingParams:
+      name: "Default"
+      path: "/sitecore/templates/Project/Financial/Components/Rendering Parameters/Default"
+      itemId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+      baseTemplatesSet: true
+  rendering:
+    name: "ServicesListing"
+    path: "/sitecore/layout/Renderings/Project/Broward County/ServicesListing"
+    itemId: "{0043AC63-59E3-4320-AC41-E85393554C37}"
+    componentName: "ServicesListing"
+    datasourceTemplatePath: ""
+    datasourceLocationQuery: ""
+    parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
+    componentQuery: "query ServicesListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { Title: field(name: \"Title\") { jsonValue } children(first: 25) { results { id name url { path } Title: field(name: \"Title\") { jsonValue } ServiceSummary: field(name: \"ServiceSummary\") { jsonValue } ServiceStatus: field(name: \"ServiceStatus\") { jsonValue } } } } }"
+    addFieldEditorButton: "1"
+    registeredInAvailableRenderings: true
+  headlessVariants:
+    containerPath: "/sitecore/content/Broward County/browardcounty/Presentation/Headless Variants/ServicesListing"
+    containerId: "{ED182295-71A2-407D-9A97-DC14662E9E3E}"
+    variants:
+      - { name: "Default", itemId: "{7EC27E05-039E-4267-A532-A3E3CE0A61BD}" }
+      - { name: "BrowardCounty", itemId: "{E5A44150-FE8D-4507-AEC6-F622C1E59686}" }
+  styles:
+    tilesPerRow:
+      folderPath: "/sitecore/content/Broward County/browardcounty/Presentation/Styles/Tiles per row"
+      folderId: "{21EB60FE-1C3F-45CC-962F-8C4BD3718A5D}"
+      options:
+        - { name: "1 tile", value: "tiles-per-row-1", itemId: "{92229AB7-B225-4ED1-905E-F44A2A505725}" }
+        - { name: "2 tiles", value: "tiles-per-row-2", itemId: "{C98BEF2D-9ED3-4A31-9A26-7C78483E419E}" }
+        - { name: "3 tiles", value: "tiles-per-row-3", itemId: "{177D9265-F240-4E7B-8A8F-3822DEA4282F}" }
+        - { name: "4 tiles", value: "tiles-per-row-4", itemId: "{3E7ABFFC-0DDE-46CD-98CA-18D04111472A}" }
+  verification:
+    checkedAt: "2026-05-10T00:00:00Z"
+    passed:
+      - "Rendering item found"
+      - "Registered in Available Renderings"
+      - "Headless Variants Default + BrowardCounty"
+      - "Tiles per row Design styles (1-4)"
+      - "Section background Allowed Renderings include ServicesListing"
+      - "Placed on Home/services with tiles-per-row-2"
+    failed: []
+    pendingManual: []
+  notes:
+    - "Context component: lists Service Page children of the current page (Home/services)."
+    - "Tile chrome matches Three Column CTA BrowardCounty glass cards."
+    - "Design → Styles → Tiles per row controls 1/2/3/4 columns (default 2)."
+    - "Design → Styles → Section background (Blue/Cream/Grey/Light blue/None) allowed on ServicesListing."
+
 pageTemplates:
   - name: "FAQ Page"
     path: "/sitecore/templates/Project/Broward County/Pages/FAQ Page"
@@ -2498,6 +2561,14 @@ pageTemplates:
       - { name: "What-id-do-i-need", itemId: "{9BB53850-9AB1-4F5F-BB1F-943EB0A8A9C9}", category: "Eligibility" }
       - { name: "After-i-apply", itemId: "{A55594E6-CE7A-4BB1-B755-CDA57957546F}", category: "Process" }
       - { name: "Where-to-get-a-screening", itemId: "{BA092ABD-AAC6-411B-AF50-1DD07F2EEB07}", category: "Process" }
+
+  - name: "Service Page"
+    path: "/sitecore/templates/Project/Broward County/Pages/Service Page"
+    itemId: "{AC2EA526-17D9-466F-88CA-A4588337929A}"
+    insertOptionsOn: "{68E0D14D-3194-494F-9284-5E1240D0FEF6}"
+    pages:
+      - { name: "heart-screening", itemId: "{FA9C1C5E-C3E0-4630-BA6A-B5C5EE2C0CBB}", path: "/Home/services/heart-screening" }
+      - { name: "cancer-screening", itemId: "{0CB88F68-1A8D-4CB7-834E-F844BDD98AEF}", path: "/Home/services/cancer-screening" }
 
 lookups:
   - path: "/sitecore/content/Financial/ProsperaFinancial/Data"

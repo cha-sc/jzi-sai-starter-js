@@ -37,6 +37,7 @@ import { getCookieValueClientSide } from '@sitecore-content-sdk/analytics-core/u
 import { fetchProfileIdFromEdgeProxy } from '@sitecore-content-sdk/personalize/internal';
 import config from 'sitecore.config';
 import { clearSessionEvents, installSessionEventTracking, readSessionEvents, SESSION_EVENTS_CHANGED } from 'lib/session-event-log';
+import { HeaderWeather } from 'lib/HeaderWeather';
 import PreviewSearch from 'src/components/search/PreviewSearch';
 import { eyebrowConfig } from 'src/components/navigation/eyebrow-config';
 import client from 'src/lib/sitecore-client';
@@ -252,6 +253,12 @@ const importMap = [
       { name: 'installSessionEventTracking', value: installSessionEventTracking },
       { name: 'readSessionEvents', value: readSessionEvents },
       { name: 'SESSION_EVENTS_CHANGED', value: SESSION_EVENTS_CHANGED },
+    ]
+  },
+  {
+    module: 'lib/HeaderWeather',
+    exports: [
+      { name: 'HeaderWeather', value: HeaderWeather },
     ]
   },
   {

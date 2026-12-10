@@ -20,6 +20,7 @@ import * as TwoColumnCta from 'src/components/pagecontent/TwoColumnCta';
 import * as ThreeColumnCta from 'src/components/pagecontent/ThreeColumnCta';
 import * as Testimonials from 'src/components/pagecontent/Testimonials';
 import * as StatsCounter from 'src/components/pagecontent/StatsCounter';
+import * as ServicesListing from 'src/components/pagecontent/ServicesListing';
 import * as ServiceDetails from 'src/components/pagecontent/ServiceDetails';
 import * as RichText from 'src/components/pagecontent/RichText';
 import * as Quote from 'src/components/pagecontent/Quote';
@@ -82,6 +83,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['ThreeColumnCta', { ...ThreeColumnCta }],
   ['Testimonials', { ...Testimonials }],
   ['StatsCounter', { ...StatsCounter }],
+  ['ServicesListing', { ...ServicesListing }],
   ['ServiceDetails', { ...ServiceDetails }],
   ['RichText', { ...RichText }],
   ['Quote', { ...Quote }],

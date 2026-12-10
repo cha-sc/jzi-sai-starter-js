@@ -1,0 +1,41 @@
+.site-broward-county {
+  .services-listing {
+    &__title {
+      color: var(--text-colored);
+      margin-bottom: 1.5rem;
+    }
+
+    &__card-link {
+      display: block;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+
+      &:hover .services-listing__card {
+        transform: translateY(-2px);
+      }
+    }
+
+    &__card {
+      transition: transform 0.2s ease;
+
+      .button {
+        margin-top: auto;
+        pointer-events: none;
+      }
+    }
+
+    &__status {
+      margin: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-accent);
+    }
+
+    &__empty {
+      color: var(--text-body);
+      opacity: 0.8;
+      font-style: italic;
+    }
+  }
+}
