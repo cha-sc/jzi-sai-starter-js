@@ -16,6 +16,7 @@ interface ServicePageItem {
 }
 
 interface ServicesListingDatasource {
+  id?: string;
   Title?: JsonField<Field<string>>;
   children?: { results?: ServicePageItem[] };
 }
@@ -23,7 +24,8 @@ interface ServicesListingDatasource {
 export type ServicesListingProps = ComponentProps & {
   fields?: {
     data?: {
-      datasource?: ServicesListingDatasource;
+      /** Resolved from `$contextItem` (current page) via ComponentQuery. */
+      datasource?: ServicesListingDatasource | null;
     };
   };
 };
@@ -114,7 +116,10 @@ const ServicesListingView = ({ fields, params }: ServicesListingProps): JSX.Elem
   const isEditing = page.mode.isEditing;
   const id = params?.RenderingIdentifier;
   const styles = `${params?.styles || ''}`.trimEnd();
-  const datasource = fields?.data?.datasource;
+
+  // Route item id — same value Sitecore injects as $contextItem for the ComponentQuery.
+  const contextItemId = page?.layout?.sitecore?.route?.itemId;
+  const datasource = contextItemId ? fields?.data?.datasource ?? undefined : undefined;
   const items = datasource?.children?.results ?? [];
   const tilesPerRow = tilesPerRowFromStyles(styles);
   const colClass = colClassForCount(tilesPerRow);

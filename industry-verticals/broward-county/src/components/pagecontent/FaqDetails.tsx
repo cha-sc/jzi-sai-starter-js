@@ -12,21 +12,30 @@ import {
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
 
-interface FaqFields {
-  Title?: Field<string>;
-  Question?: Field<string>;
-  Answer?: RichTextField;
-  Image?: ImageField;
-  QuestionCategory?: Field<string> & {
-    value?: string;
-    id?: string;
-    name?: string;
-    displayName?: string;
-  };
+type JsonField<T> = { jsonValue?: T };
+
+interface FaqDetailsDatasource {
+  id?: string;
+  Title?: JsonField<Field<string>>;
+  Question?: JsonField<Field<string>>;
+  Answer?: JsonField<RichTextField>;
+  Image?: JsonField<ImageField>;
+  QuestionCategory?: JsonField<
+    Field<string> & {
+      id?: string;
+      name?: string;
+      displayName?: string;
+    }
+  >;
 }
 
 export type FaqDetailsProps = ComponentProps & {
-  fields?: FaqFields;
+  fields?: {
+    data?: {
+      /** Resolved from `$contextItem` (current page) via ComponentQuery. */
+      datasource?: FaqDetailsDatasource | null;
+    };
+  };
 };
 
 const emptyHint = (
@@ -37,12 +46,28 @@ const emptyHint = (
   </div>
 );
 
-const categoryLabel = (field?: FaqFields['QuestionCategory']): string => {
-  if (!field) return '';
-  if (typeof field.displayName === 'string' && field.displayName) return field.displayName;
-  if (typeof field.name === 'string' && field.name) return field.name;
-  const value = field.value;
-  if (typeof value === 'string' && value && !value.startsWith('{')) return value;
+/** FAQ Category tag item IDs → display name (QuestionCategory jsonValue may be a GUID). */
+const CATEGORY_TAG_MAP: Record<string, string> = {
+  'a7fcbbea-53de-4596-bb60-9f2a998c56d7': 'Eligibility',
+  'a069c544-891b-4fc3-8e16-6adae511234f': 'Scope',
+  'b729195c-8d71-413b-a5c7-4816e6ba1f79': 'Process',
+};
+
+const normalizeGuid = (token: string): string =>
+  token.replace(/[{}]/g, '').trim().toLowerCase();
+
+const categoryLabel = (
+  field?: FaqDetailsDatasource['QuestionCategory']
+): string => {
+  const json = field?.jsonValue;
+  if (!json) return '';
+  if (typeof json.displayName === 'string' && json.displayName) return json.displayName;
+  if (typeof json.name === 'string' && json.name) return json.name;
+  const value = json.value;
+  if (typeof value === 'string' && value) {
+    if (!value.startsWith('{') && !/^[0-9a-f-]{36}$/i.test(value)) return value;
+    return CATEGORY_TAG_MAP[normalizeGuid(value)] || '';
+  }
   return '';
 };
 
@@ -52,19 +77,20 @@ const FaqDetailsView = ({ fields, params }: FaqDetailsProps): JSX.Element => {
   const id = params?.RenderingIdentifier;
   const styles = `${params?.styles || ''}`.trimEnd();
 
-  const routeFields = (page.layout?.sitecore?.route?.fields || {}) as FaqFields;
-  const data: FaqFields = {
-    Title: fields?.Title || routeFields.Title,
-    Question: fields?.Question || routeFields.Question,
-    Answer: fields?.Answer || routeFields.Answer,
-    Image: fields?.Image || routeFields.Image,
-    QuestionCategory: fields?.QuestionCategory || routeFields.QuestionCategory,
-  };
+  // Route item id — same value Sitecore injects as $contextItem for the ComponentQuery.
+  const contextItemId = page?.layout?.sitecore?.route?.itemId;
+  const datasource = contextItemId ? fields?.data?.datasource ?? undefined : undefined;
 
-  const question = data.Question || data.Title;
-  const category = categoryLabel(data.QuestionCategory);
+  const question = datasource?.Question?.jsonValue || datasource?.Title?.jsonValue;
+  const answer = datasource?.Answer?.jsonValue;
+  const image = datasource?.Image?.jsonValue;
+  const category = categoryLabel(datasource?.QuestionCategory);
 
-  if (!question?.value && !data.Answer?.value && !isEditing) {
+  if (!datasource && !isEditing) {
+    return emptyHint;
+  }
+
+  if (!question?.value && !answer?.value && !isEditing) {
     return emptyHint;
   }
 
@@ -80,14 +106,14 @@ const FaqDetailsView = ({ fields, params }: FaqDetailsProps): JSX.Element => {
               <Text field={question} />
             </h1>
           )}
-          {(isEditing || data.Image?.value?.src) && (
+          {(isEditing || image?.value?.src) && (
             <div className="faq-details__image">
-              <Image field={data.Image} />
+              <Image field={image} />
             </div>
           )}
-          {(isEditing || data.Answer?.value) && (
+          {(isEditing || answer?.value) && (
             <div className="faq-details__answer">
-              <RichText field={data.Answer} />
+              <RichText field={answer} />
             </div>
           )}
         </article>

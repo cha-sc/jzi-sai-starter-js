@@ -2373,7 +2373,7 @@ components:
   category: "Page Content"
   status: "complete"
   createdAt: "2026-05-09T00:00:00Z"
-  updatedAt: "2026-05-09T00:00:00Z"
+  updatedAt: "2026-05-10T00:00:00Z"
   react:
     filePath: "src/components/pagecontent/FaqDetails.tsx"
     componentMapKey: "FaqDetails"
@@ -2397,7 +2397,7 @@ components:
     datasourceTemplatePath: ""
     datasourceLocationQuery: ""
     parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
-    componentQuery: ""
+    componentQuery: "query FaqDetails($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { id Title: field(name: \"Title\") { jsonValue } Question: field(name: \"Question\") { jsonValue } Answer: field(name: \"Answer\") { jsonValue } Image: field(name: \"Image\") { jsonValue } QuestionCategory: field(name: \"QuestionCategory\") { jsonValue } } }"
     addFieldEditorButton: "1"
     registeredInAvailableRenderings: true
   headlessVariants:
@@ -2407,15 +2407,17 @@ components:
       - { name: "Default", itemId: "{B31D76FC-D832-4A78-B821-7A2BB36259FE}" }
       - { name: "BrowardCounty", itemId: "{5AC8299E-1CE5-413A-BAB5-2ED2C2450514}" }
   verification:
-    checkedAt: "2026-05-09T00:00:00Z"
+    checkedAt: "2026-05-10T00:00:00Z"
     passed:
       - "Rendering item found"
       - "Registered in Available Renderings"
       - "Headless Variants container"
+      - "ComponentQuery uses $contextItem as datasource"
     failed: []
     pendingManual: []
   notes:
-    - "Reads FAQ Page route fields Question, Answer, Image, QuestionCategory."
+    - "Context component: ComponentQuery uses $contextItem (current FAQ Page) as datasource; React gates on useSitecore route.itemId. No authored DS required (same pattern as ServicesListing)."
+    - "Reads Question, Answer, Image, QuestionCategory (and Title fallback for the question heading)."
 
 - name: "FaqListing"
   kind: "context-only"
@@ -2429,6 +2431,7 @@ components:
     variants:
       - "Default"
       - "BrowardCounty"
+      - "RelatedByService"
   templates:
     datasource: null
     folder: null
@@ -2446,7 +2449,7 @@ components:
     datasourceTemplatePath: ""
     datasourceLocationQuery: ""
     parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
-    componentQuery: "query FaqListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { Title: field(name: \"Title\") { jsonValue } children(first: 25) { results { id name url { path } Question: field(name: \"Question\") { jsonValue } Answer: field(name: \"Answer\") { jsonValue } QuestionCategory: field(name: \"QuestionCategory\") { jsonValue } } } } }"
+    componentQuery: "query FaqListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { id Title: field(name: \"Title\") { jsonValue } } faqRoot: item(path: \"/sitecore/content/Broward County/browardcounty/Home/faq\", language: $language) { id Title: field(name: \"Title\") { jsonValue } children(first: 25) { results { id name url { path } Question: field(name: \"Question\") { jsonValue } Answer: field(name: \"Answer\") { jsonValue } QuestionCategory: field(name: \"QuestionCategory\") { jsonValue } } } } }"
     addFieldEditorButton: "1"
     registeredInAvailableRenderings: true
   headlessVariants:
@@ -2455,6 +2458,7 @@ components:
     variants:
       - { name: "Default", itemId: "{F6E55237-B2D4-466F-80B2-B5D11A953E8C}" }
       - { name: "BrowardCounty", itemId: "{04888ABC-E230-47FF-A969-EF6DF8AEAB06}" }
+      - { name: "RelatedByService", itemId: "{C0DC2757-5AC0-47EE-AF99-8D1648B2728E}" }
   verification:
     checkedAt: "2026-05-09T00:00:00Z"
     passed:
@@ -2462,10 +2466,12 @@ components:
       - "Registered in Available Renderings"
       - "ComponentQuery set"
       - "Headless Variants container"
+      - "RelatedByService variant"
     failed: []
     pendingManual: []
   notes:
-    - "Groups FAQ Page children by QuestionCategory taxonomy (Eligibility, Scope, Process)."
+    - "Groups Home/faq FAQ Pages by QuestionCategory taxonomy (Eligibility, Scope, Process)."
+    - "RelatedByService: filters Home/faq by RelatedService ↔ current page (route.itemId). Edge IGQL cannot select RelatedService yet — React keeps an authored id map fallback."
 
 - name: "ServicesListing"
   kind: "context-only"
@@ -2495,7 +2501,7 @@ components:
     datasourceTemplatePath: ""
     datasourceLocationQuery: ""
     parametersTemplateId: "{A65AEA73-8224-408B-913C-B1CEDAE0C443}"
-    componentQuery: "query ServicesListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { Title: field(name: \"Title\") { jsonValue } children(first: 25) { results { id name url { path } Title: field(name: \"Title\") { jsonValue } ServiceSummary: field(name: \"ServiceSummary\") { jsonValue } ServiceStatus: field(name: \"ServiceStatus\") { jsonValue } } } } }"
+    componentQuery: "query ServicesListing($contextItem: String!, $language: String!) { datasource: item(path: $contextItem, language: $language) { id Title: field(name: \"Title\") { jsonValue } children(first: 25) { results { id name url { path } Title: field(name: \"Title\") { jsonValue } ServiceSummary: field(name: \"ServiceSummary\") { jsonValue } ServiceStatus: field(name: \"ServiceStatus\") { jsonValue } } } } }"
     addFieldEditorButton: "1"
     registeredInAvailableRenderings: true
   headlessVariants:
@@ -2525,7 +2531,7 @@ components:
     failed: []
     pendingManual: []
   notes:
-    - "Context component: lists Service Page children of the current page (Home/services)."
+    - "Context listing: ComponentQuery uses $contextItem (current page) as datasource; React gates on useSitecore route.itemId. No authored DS required."
     - "Tile chrome matches Three Column CTA BrowardCounty glass cards."
     - "Design → Styles → Tiles per row controls 1/2/3/4 columns (default 2)."
     - "Design → Styles → Section background (Blue/Cream/Grey/Light blue/None) allowed on ServicesListing."
@@ -2541,8 +2547,12 @@ pageTemplates:
       - { name: "Image", type: "Image", itemId: "{E98E4869-0928-4E15-BA44-CB0C3451039F}" }
       - { name: "QuestionCategory", type: "Droplink", itemId: "{9F74BCEF-631D-458D-9955-4FFD2A7A1867}", source: "/sitecore/content/Broward County/browardcounty/Data/Tags/FAQ Categories" }
       - { name: "Highlight", type: "Checkbox", itemId: "{CF4DF301-5033-445D-8927-73653B5504BA}" }
+      - { name: "RelatedService", type: "Multilist", itemId: "{F60B4ED9-9AC3-4C1E-8C38-24A3D8D3F7A7}", source: "/sitecore/content/Broward County/browardcounty/Home/services" }
     standardValuesId: "{95B3E751-1AD0-4F05-A0FE-4E2804ECFDFE}"
     insertOptionsOn: "{BC6D8FCB-2A9E-4877-B309-F1E655D69D8A}"
+    notes:
+      - "RelatedService Multilist tags FAQ Pages to one or more Service Pages under Home/services (empty = plan-wide). Path toward retiring FaqSet datasources under Data/."
+      - "RelatedService set on Heart-and-cancer-only and What-is-covered (both services), Who-qualifies-heart-screening (heart), Cancer-screening-start (cancer); other FAQ Pages left empty."
     taxonomy:
       folder: "/sitecore/content/Broward County/browardcounty/Data/Tags/FAQ Categories"
       folderId: "{8C815B2B-4D71-4070-9E1C-34A94DEA85A5}"
@@ -2561,11 +2571,19 @@ pageTemplates:
       - { name: "What-id-do-i-need", itemId: "{9BB53850-9AB1-4F5F-BB1F-943EB0A8A9C9}", category: "Eligibility" }
       - { name: "After-i-apply", itemId: "{A55594E6-CE7A-4BB1-B755-CDA57957546F}", category: "Process" }
       - { name: "Where-to-get-a-screening", itemId: "{BA092ABD-AAC6-411B-AF50-1DD07F2EEB07}", category: "Process" }
+      - { name: "Who-qualifies-heart-screening", itemId: "{B244D17C-0B24-4E61-9CD5-CEDA884D4130}", category: "Eligibility", relatedService: "heart-screening" }
+      - { name: "Cancer-screening-start", itemId: "{F8CD269A-D3D9-4758-A796-A7528C72E971}", category: "Scope", relatedService: "cancer-screening" }
 
   - name: "Service Page"
     path: "/sitecore/templates/Project/Broward County/Pages/Service Page"
     itemId: "{AC2EA526-17D9-466F-88CA-A4588337929A}"
     insertOptionsOn: "{68E0D14D-3194-494F-9284-5E1240D0FEF6}"
+    standardValuesId: "{CF374CC2-C48C-48E8-B216-4E8ADE764313}"
+    pageDesign: "{504E5AD1-A3A6-489C-8380-71A6FFAD5B48}"
+    pageDesignName: "Service"
+    notes:
+      - "TemplatesMapping already mapped Service Page → Page Designs/Service; __Standard Values had still pointed at generic Page Designs/Page, so inserts inherited the wrong design."
+      - "SV Page Design updated to Service (Partial Designs/Service with ServiceDetails + FaqListing). Existing service pages updated to match."
     pages:
       - { name: "heart-screening", itemId: "{FA9C1C5E-C3E0-4630-BA6A-B5C5EE2C0CBB}", path: "/Home/services/heart-screening" }
       - { name: "cancer-screening", itemId: "{0CB88F68-1A8D-4CB7-834E-F844BDD98AEF}", path: "/Home/services/cancer-screening" }

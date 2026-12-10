@@ -24,9 +24,14 @@ interface FaqPageItem {
   QuestionCategory?: JsonField<
     Field<string> & { id?: string; name?: string; displayName?: string }
   >;
+  RelatedService?: JsonField<Field<string>> & {
+    value?: string;
+    targetItems?: { id?: string }[];
+  };
 }
 
 interface FaqListingDatasource {
+  id?: string;
   Title?: JsonField<Field<string>>;
   children?: { results?: FaqPageItem[] };
 }
@@ -34,7 +39,10 @@ interface FaqListingDatasource {
 export type FaqListingProps = ComponentProps & {
   fields?: {
     data?: {
-      datasource?: FaqListingDatasource;
+      /** Context page (`$contextItem`) — Title for RelatedByService headings. */
+      datasource?: FaqListingDatasource | null;
+      /** Home/faq tree — shared by Default and RelatedByService. */
+      faqRoot?: FaqListingDatasource | null;
     };
   };
 };
@@ -49,6 +57,9 @@ const emptyHint = (
 
 const CATEGORY_ORDER = ['Eligibility', 'Scope', 'Process'];
 
+const normalizeId = (value?: string | null): string =>
+  (value || '').replace(/[{}-]/g, '').trim().toLowerCase();
+
 const resolveCategory = (item: FaqPageItem): string => {
   const field = item.QuestionCategory?.jsonValue;
   if (!field) return 'General';
@@ -59,6 +70,52 @@ const resolveCategory = (item: FaqPageItem): string => {
     return value;
   }
   return 'General';
+};
+
+/**
+ * Edge integrated GraphQL rejects selecting the RelatedService multilist on FAQ Page
+ * (any subfield fails the whole ComponentQuery). Keep the authored links here until
+ * that field is queryable; prefer live GraphQL data when present.
+ */
+const RELATED_SERVICE_BY_FAQ_ID: Record<string, string[]> = {
+  // Heart-and-cancer-only → heart-screening | cancer-screening
+  '731613703bb14254a03f633313f2300d': [
+    'fa9c1c5ec3e04630ba6ab5c5ee2c0cbb',
+    '0cb88f681a8d4cb7834ef844bdd98aef',
+  ],
+  // What-is-covered → heart-screening | cancer-screening
+  '94af8911deee42d892ea544abbeffc71': [
+    'fa9c1c5ec3e04630ba6ab5c5ee2c0cbb',
+    '0cb88f681a8d4cb7834ef844bdd98aef',
+  ],
+  // Who-qualifies-heart-screening → heart-screening
+  'b244d17c0b244e619cd5ceda884d4130': ['fa9c1c5ec3e04630ba6ab5c5ee2c0cbb'],
+  // Cancer-screening-start → cancer-screening
+  'f8cd269ad3d94758a796a7528c72e971': ['0cb88f681a8d4cb7834ef844bdd98aef'],
+};
+
+/** RelatedService multilist — GraphQL when available, else authored id map. */
+const relatedServiceIds = (item: FaqPageItem): string[] => {
+  const fromTargets = (item.RelatedService?.targetItems ?? [])
+    .map((t) => normalizeId(t.id))
+    .filter(Boolean);
+  if (fromTargets.length) return fromTargets;
+
+  const raw = item.RelatedService?.value ?? item.RelatedService?.jsonValue?.value;
+  if (typeof raw === 'string' && raw) {
+    return raw
+      .split('|')
+      .map((part) => normalizeId(part))
+      .filter(Boolean);
+  }
+
+  return RELATED_SERVICE_BY_FAQ_ID[normalizeId(item.id)] ?? [];
+};
+
+const relatesToService = (item: FaqPageItem, serviceItemId: string): boolean => {
+  const target = normalizeId(serviceItemId);
+  if (!target) return false;
+  return relatedServiceIds(item).includes(target);
 };
 
 const FaqRow = ({ item }: { item: FaqPageItem }): JSX.Element => {
@@ -84,7 +141,7 @@ const FaqRow = ({ item }: { item: FaqPageItem }): JSX.Element => {
       </button>
       {open && (
         <div className="faq-listing__answer">
-          {(item.Image?.jsonValue?.value?.src) && (
+          {item.Image?.jsonValue?.value?.src && (
             <div className="faq-listing__image">
               <Image field={item.Image.jsonValue} />
             </div>
@@ -101,15 +158,42 @@ const FaqRow = ({ item }: { item: FaqPageItem }): JSX.Element => {
   );
 };
 
-const FaqListingView = ({ fields, params }: FaqListingProps): JSX.Element => {
+type FaqListingMode = 'children' | 'relatedByService';
+
+const FaqListingView = ({
+  fields,
+  params,
+  mode,
+}: FaqListingProps & { mode: FaqListingMode }): JSX.Element => {
   const { page } = useSitecore();
   const isEditing = page.mode.isEditing;
   const id = params?.RenderingIdentifier;
   const styles = `${params?.styles || ''}`.trimEnd();
-  const datasource = fields?.data?.datasource;
-  const items = datasource?.children?.results ?? [];
 
-  if (!datasource && !isEditing) {
+  // Same id Sitecore injects as $contextItem for the ComponentQuery.
+  const contextItemId = page?.layout?.sitecore?.route?.itemId;
+  const datasource = contextItemId ? fields?.data?.datasource ?? undefined : undefined;
+  const faqRoot = fields?.data?.faqRoot ?? undefined;
+  const faqItems = faqRoot?.children?.results ?? [];
+
+  // One faqRoot tree (Home/faq) keeps Edge GraphQL under the complexity limit.
+  // Default: all FAQ Pages. RelatedByService: those whose RelatedService includes the current page.
+  const items: FaqPageItem[] =
+    mode === 'relatedByService'
+      ? contextItemId
+        ? faqItems.filter((item) => relatesToService(item, contextItemId))
+        : []
+      : faqItems;
+
+  const titleField =
+    mode === 'relatedByService'
+      ? datasource?.Title?.jsonValue
+      : (faqRoot?.Title?.jsonValue ?? datasource?.Title?.jsonValue);
+
+  const hasData =
+    mode === 'relatedByService' ? Boolean(faqRoot && contextItemId) : Boolean(faqRoot);
+
+  if (!hasData && !isEditing) {
     return emptyHint;
   }
 
@@ -130,9 +214,9 @@ const FaqListingView = ({ fields, params }: FaqListingProps): JSX.Element => {
     <div className={`component faq-listing ${styles}`} id={id || undefined}>
       <div className="container">
         <div className="faq-listing__panel glass-panel">
-          {(isEditing || datasource?.Title?.jsonValue?.value) && (
+          {(isEditing || titleField?.value) && (
             <h2 className="faq-listing__title">
-              <Text field={datasource?.Title?.jsonValue} />
+              <Text field={titleField} />
             </h2>
           )}
           {orderedKeys.map((category) => (
@@ -146,7 +230,11 @@ const FaqListingView = ({ fields, params }: FaqListingProps): JSX.Element => {
             </section>
           ))}
           {isEditing && items.length === 0 && (
-            <p className="faq-listing__empty">Add FAQ Page children under this page to populate the list.</p>
+            <p className="faq-listing__empty">
+              {mode === 'relatedByService'
+                ? 'No FAQ Pages under Home/faq tag this service via RelatedService.'
+                : 'Add FAQ Page children under this page to populate the list.'}
+            </p>
           )}
         </div>
       </div>
@@ -154,5 +242,15 @@ const FaqListingView = ({ fields, params }: FaqListingProps): JSX.Element => {
   );
 };
 
-export const Default = FaqListingView;
-export const BrowardCounty = FaqListingView;
+export const Default = (props: FaqListingProps): JSX.Element => (
+  <FaqListingView {...props} mode="children" />
+);
+
+export const BrowardCounty = (props: FaqListingProps): JSX.Element => (
+  <FaqListingView {...props} mode="children" />
+);
+
+/** Service pages: list Home/faq children whose RelatedService includes the current page. */
+export const RelatedByService = (props: FaqListingProps): JSX.Element => (
+  <FaqListingView {...props} mode="relatedByService" />
+);
