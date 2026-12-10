@@ -74,9 +74,18 @@ $broward-header-h: 66px;
     font-size: 15px;
     font-weight: 500;
     white-space: nowrap;
+    text-decoration: none;
 
     span {
       color: #fff;
+    }
+
+    &:hover span {
+      text-decoration: underline;
+    }
+
+    &--loading {
+      opacity: 0.55;
     }
   }
 

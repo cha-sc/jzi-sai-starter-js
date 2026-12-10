@@ -2,6 +2,7 @@
 
 import { AppPlaceholder, ComponentMap, ImageField, NextImage, useSitecore } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
+import { HeaderWeather } from 'lib/HeaderWeather';
 import { JSX } from 'react';
 
 export type HeaderProps = ComponentProps & {
@@ -71,15 +72,7 @@ export const BrowardCounty = (props: HeaderProps): JSX.Element => {
         </div>
 
         <div className="broward-header__cell broward-header__tools" aria-label="Weather and accessibility">
-          <span className="broward-header__weather" title="Current conditions (illustrative)">
-            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-              <path
-                fill="currentColor"
-                d="M17.5 15H8a4 4 0 1 1 .4-7.98A5.5 5.5 0 0 1 19 10.5a3.5 3.5 0 0 1-1.5 6.5z"
-              />
-            </svg>
-            <span>77°</span>
-          </span>
+          <HeaderWeather />
           <a
             className="broward-header__a11y"
             href="https://www.broward.org/"
