@@ -40,6 +40,7 @@ import * as FiveColumnCta from 'src/components/pagecontent/FiveColumnCta';
 import * as Features from 'src/components/pagecontent/Features';
 import * as FaqSet from 'src/components/pagecontent/FaqSet';
 import * as FaqListing from 'src/components/pagecontent/FaqListing';
+import * as FaqHighlights from 'src/components/pagecontent/FaqHighlights';
 import * as FaqDetails from 'src/components/pagecontent/FaqDetails';
 import * as DocumentsList from 'src/components/pagecontent/DocumentsList';
 import * as CtaBanner from 'src/components/pagecontent/CtaBanner';
@@ -103,6 +104,7 @@ export const componentMap = new Map<string, NextjsContentSdkComponent>([
   ['Features', { ...Features, componentType: 'client' }],
   ['FaqSet', { ...FaqSet, componentType: 'client' }],
   ['FaqListing', { ...FaqListing, componentType: 'client' }],
+  ['FaqHighlights', { ...FaqHighlights, componentType: 'client' }],
   ['FaqDetails', { ...FaqDetails, componentType: 'client' }],
   ['DocumentsList', { ...DocumentsList, componentType: 'client' }],
   ['CtaBanner', { ...CtaBanner, componentType: 'client' }],

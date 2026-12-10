@@ -1,0 +1,78 @@
+.site-broward-county {
+  .faq-highlights {
+    padding: 2.5rem 0;
+
+    &__panel {
+      padding: 2rem;
+    }
+
+    &__title {
+      color: var(--text-colored);
+      margin-bottom: 0.5rem;
+    }
+
+    &__intro {
+      margin-bottom: 1.25rem;
+      color: var(--text-body);
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    &__row {
+      padding: 0.25rem 1rem;
+    }
+
+    &__question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 0;
+      text-align: left;
+
+      h3 {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--text-colored);
+      }
+
+      &.expanded .icon-wrapper {
+        transform: rotate(180deg);
+      }
+
+      .icon-wrapper {
+        display: inline-flex;
+        transition: transform 0.2s ease;
+        color: var(--text-accent);
+      }
+    }
+
+    &__answer {
+      padding: 0 0 1rem;
+      color: var(--text-body);
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    &__source {
+      margin-top: 0.75rem;
+
+      a {
+        color: var(--text-accent);
+        font-weight: 600;
+      }
+    }
+
+    &__empty {
+      color: var(--text-body);
+      font-style: italic;
+    }
+  }
+}
