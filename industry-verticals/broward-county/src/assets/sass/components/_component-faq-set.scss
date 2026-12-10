@@ -69,5 +69,21 @@
       margin-top: 0.75rem;
       font-size: 0.9rem;
     }
+
+    &__image {
+      margin-bottom: 0.75rem;
+
+      img {
+        width: 100%;
+        max-width: 28rem;
+        height: auto;
+        border-radius: 0.5rem;
+      }
+    }
+
+    &__empty {
+      color: var(--text-body);
+      opacity: 0.8;
+    }
   }
 }

@@ -3,11 +3,11 @@
 import { JSX, useState } from 'react';
 import {
   Field,
-  LinkField,
+  ImageField,
   RichTextField,
   Text,
   RichText,
-  Link,
+  Image,
   useSitecore,
 } from '@sitecore-content-sdk/nextjs';
 import { ComponentProps } from 'lib/component-props';
@@ -17,15 +17,21 @@ type JsonField<T> = { jsonValue?: T };
 interface FaqItem {
   id?: string;
   name?: string;
+  url?: { path?: string };
   Question?: JsonField<Field<string>>;
   Answer?: JsonField<RichTextField>;
-  SourceLink?: JsonField<LinkField>;
-  Approved?: JsonField<Field<boolean>>;
+  Image?: JsonField<ImageField>;
+  QuestionCategory?: JsonField<
+    Field<string> & { id?: string; name?: string; displayName?: string }
+  >;
 }
 
 interface FaqSetDatasource {
   Title?: JsonField<Field<string>>;
   Intro?: JsonField<Field<string>>;
+}
+
+interface FaqRoot {
   children?: { results?: FaqItem[] };
 }
 
@@ -33,6 +39,7 @@ export type FaqSetProps = ComponentProps & {
   fields?: {
     data?: {
       datasource?: FaqSetDatasource;
+      faqRoot?: FaqRoot;
     };
   };
 };
@@ -45,17 +52,40 @@ const emptyHint = (
   </div>
 );
 
-const isApproved = (item: FaqItem): boolean => {
-  const value = item.Approved?.jsonValue?.value as boolean | string | undefined;
-  return value === true || value === '1' || value === 'true';
+/** Design Styling class → QuestionCategory tag name (from Data/Tags/FAQ Categories). */
+const CATEGORY_STYLE_MAP: Record<string, string> = {
+  'faq-category-eligibility': 'Eligibility',
+  'faq-category-scope': 'Scope',
+  'faq-category-process': 'Process',
 };
 
-const FaqRow = ({ item, isEditing }: { item: FaqItem; isEditing: boolean }): JSX.Element => {
+const resolveCategory = (item: FaqItem): string => {
+  const field = item.QuestionCategory?.jsonValue;
+  if (!field) return '';
+  if (field.displayName) return field.displayName;
+  if (field.name) return field.name;
+  const value = field.value;
+  if (typeof value === 'string' && value && !value.startsWith('{') && !/^[0-9a-f-]{36}$/i.test(value)) {
+    return value;
+  }
+  return '';
+};
+
+const categoryFilterFromStyles = (styles: string): string | null => {
+  const tokens = styles.split(/\s+/).filter(Boolean);
+  for (const token of tokens) {
+    const category = CATEGORY_STYLE_MAP[token];
+    if (category) return category;
+  }
+  return null;
+};
+
+const FaqRow = ({ item }: { item: FaqItem }): JSX.Element => {
   const [open, setOpen] = useState(false);
-  const approved = isApproved(item);
+  const path = item.url?.path;
 
   return (
-    <div className={`faq-set__row glass-card ${approved ? '' : 'is-pending'}`}>
+    <div className="faq-set__row glass-card">
       <button
         type="button"
         className={`faq-set__question button-clear-appearance ${open ? 'expanded' : ''}`}
@@ -64,7 +94,6 @@ const FaqRow = ({ item, isEditing }: { item: FaqItem; isEditing: boolean }): JSX
       >
         <h3>
           <Text field={item.Question?.jsonValue} />
-          {isEditing && !approved && <span className="faq-set__badge">Awaiting approval</span>}
         </h3>
         <span className="icon-wrapper" aria-hidden>
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width={18} fill="currentColor">
@@ -74,13 +103,17 @@ const FaqRow = ({ item, isEditing }: { item: FaqItem; isEditing: boolean }): JSX
       </button>
       {open && (
         <div className="faq-set__answer">
+          {item.Image?.jsonValue?.value?.src && (
+            <div className="faq-set__image">
+              <Image field={item.Image.jsonValue} />
+            </div>
+          )}
           <RichText field={item.Answer?.jsonValue} />
-          {item.SourceLink?.jsonValue &&
-            (isEditing || item.SourceLink.jsonValue.value?.href) && (
-              <p className="faq-set__source">
-                <Link field={item.SourceLink.jsonValue} />
-              </p>
-            )}
+          {path && (
+            <p className="faq-set__source">
+              <a href={path}>Open full answer</a>
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -93,10 +126,14 @@ const FaqSetView = ({ fields, params }: FaqSetProps): JSX.Element => {
   const id = params?.RenderingIdentifier;
   const styles = `${params?.styles || ''}`.trimEnd();
   const datasource = fields?.data?.datasource;
-  const items = datasource?.children?.results ?? [];
-  const visible = isEditing ? items : items.filter(isApproved);
+  const faqRoot = fields?.data?.faqRoot;
+  const items = faqRoot?.children?.results ?? [];
+  const categoryFilter = categoryFilterFromStyles(styles);
+  const visible = categoryFilter
+    ? items.filter((item) => resolveCategory(item).toLowerCase() === categoryFilter.toLowerCase())
+    : items;
 
-  if (!datasource && !isEditing) {
+  if (!faqRoot && !datasource && !isEditing) {
     return emptyHint;
   }
 
@@ -116,9 +153,17 @@ const FaqSetView = ({ fields, params }: FaqSetProps): JSX.Element => {
           )}
           <div className="faq-set__list">
             {visible.map((item) => (
-              <FaqRow key={item.id || item.name} item={item} isEditing={isEditing} />
+              <FaqRow key={item.id || item.name} item={item} />
             ))}
           </div>
+          {isEditing && items.length === 0 && (
+            <p className="faq-set__empty">Add FAQ Page children under Home/faq to populate this list.</p>
+          )}
+          {isEditing && categoryFilter && visible.length === 0 && items.length > 0 && (
+            <p className="faq-set__empty">
+              No FAQ pages match the selected category ({categoryFilter}).
+            </p>
+          )}
         </div>
       </div>
     </div>

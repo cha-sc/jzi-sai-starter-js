@@ -1,0 +1,130 @@
+// Design Styling → Section background (applies via params.styles on any .component)
+.site-broward-county {
+  .component.bg-gradient-blue,
+  .component.bg-gradient-cream,
+  .component.bg-gradient-grey,
+  .component.bg-gradient-light-blue {
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  // Darker base → lighter step
+  .component.bg-gradient-blue {
+    background: linear-gradient(135deg, var(--bc-blue) 0%, #0a78b8 45%, var(--bc-blue-step) 100%);
+    color: var(--text-body-inverted);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .display-2,
+    .faq-set__title,
+    .faq-listing__title,
+    .service-details__title {
+      color: var(--text-body-inverted);
+    }
+
+    a:not(.button) {
+      color: var(--bc-light-blue);
+    }
+  }
+
+  // Lighter base → darker step
+  .component.bg-gradient-cream {
+    background: linear-gradient(135deg, var(--bc-cream) 0%, #e5d0c0 45%, var(--bc-cream-step) 100%);
+    color: var(--text-body);
+  }
+
+  // Darker base → lighter step
+  .component.bg-gradient-grey {
+    background: linear-gradient(135deg, var(--bc-grey) 0%, #0d4454 45%, var(--bc-grey-step) 100%);
+    color: var(--text-body-inverted);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .display-2,
+    .faq-set__title,
+    .faq-listing__title,
+    .service-details__title {
+      color: var(--text-body-inverted);
+    }
+
+    a:not(.button) {
+      color: var(--bc-light-blue);
+    }
+  }
+
+  // Lighter base → darker step
+  .component.bg-gradient-light-blue {
+    background: linear-gradient(135deg, var(--bc-light-blue) 0%, #c5e6f8 45%, var(--bc-light-blue-step) 100%);
+    color: var(--text-body);
+  }
+
+  // Hero with full-bleed image: Section background becomes a translucent gradient overlay
+  .broward-county-hero.has-image.bg-gradient-blue,
+  .broward-county-hero.has-image.bg-gradient-cream,
+  .broward-county-hero.has-image.bg-gradient-grey,
+  .broward-county-hero.has-image.bg-gradient-light-blue {
+    background: none;
+    color: inherit;
+  }
+
+  .broward-county-hero.has-image.bg-gradient-blue .broward-county-hero__overlay {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--bc-blue) 82%, transparent) 0%,
+      color-mix(in srgb, #0a78b8 70%, transparent) 45%,
+      color-mix(in srgb, var(--bc-blue-step) 55%, transparent) 100%
+    );
+  }
+
+  .broward-county-hero.has-image.bg-gradient-cream .broward-county-hero__overlay {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--bc-cream) 88%, transparent) 0%,
+      color-mix(in srgb, #e5d0c0 75%, transparent) 45%,
+      color-mix(in srgb, var(--bc-cream-step) 60%, transparent) 100%
+    );
+  }
+
+  .broward-county-hero.has-image.bg-gradient-grey .broward-county-hero__overlay {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--bc-grey) 85%, transparent) 0%,
+      color-mix(in srgb, #0d4454 72%, transparent) 45%,
+      color-mix(in srgb, var(--bc-grey-step) 55%, transparent) 100%
+    );
+  }
+
+  .broward-county-hero.has-image.bg-gradient-light-blue .broward-county-hero__overlay {
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--bc-light-blue) 88%, transparent) 0%,
+      color-mix(in srgb, #c5e6f8 75%, transparent) 45%,
+      color-mix(in srgb, var(--bc-light-blue-step) 58%, transparent) 100%
+    );
+  }
+
+  // Hero without image: Section background fills the section (same as other components)
+  .broward-county-hero:not(.has-image).bg-gradient-blue {
+    background: linear-gradient(135deg, var(--bc-blue) 0%, #0a78b8 45%, var(--bc-blue-step) 100%);
+  }
+
+  .broward-county-hero:not(.has-image).bg-gradient-cream {
+    background: linear-gradient(135deg, var(--bc-cream) 0%, #e5d0c0 45%, var(--bc-cream-step) 100%);
+  }
+
+  .broward-county-hero:not(.has-image).bg-gradient-grey {
+    background: linear-gradient(135deg, var(--bc-grey) 0%, #0d4454 45%, var(--bc-grey-step) 100%);
+  }
+
+  .broward-county-hero:not(.has-image).bg-gradient-light-blue {
+    background: linear-gradient(135deg, var(--bc-light-blue) 0%, #c5e6f8 45%, var(--bc-light-blue-step) 100%);
+  }
+}

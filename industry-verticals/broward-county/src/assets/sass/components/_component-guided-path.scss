@@ -73,8 +73,46 @@
   }
 
   .broward-county-hero {
+    position: relative;
+    isolation: isolate;
     padding: 4rem 0 3rem;
-    background: linear-gradient(135deg, #003b5c 0%, #0a78b8 45%, #8bcdf5 100%);
+    overflow: hidden;
+    background: none;
+
+    &__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+
+      // NextImage may wrap the img; force the media tree to cover the hero
+      > span,
+      > div {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+    }
+
+    &__img,
+    &__media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    > .container {
+      position: relative;
+      z-index: 2;
+    }
 
     &__panel {
       max-width: 44rem;

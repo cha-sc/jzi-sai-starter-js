@@ -84,25 +84,48 @@ export const Default = (props: HeroBannerProps): JSX.Element => {
   );
 };
 
-/** Frosted glass hero: navy-to-sky gradient, text-led panel, no photo column. */
+/** Text-led hero: full-bleed Image when set; Section background styles act as gradient overlays. */
 export const BrowardCounty = (props: HeroBannerProps): JSX.Element => {
   const id = props.params.RenderingIdentifier;
   const { page } = useSitecore();
   const isPageEditing = page.mode.isEditing;
-  const sxaStyles = `${props.params?.styles || ''}`;
+  const sxaStyles = `${props.params?.styles || ''}`.trim();
+  const imageField = props.fields?.Image;
+  const hasImage = Boolean(imageField?.value?.src);
+  const classes = [
+    'component',
+    'hero-banner',
+    'broward-county-hero',
+    hasImage ? 'has-image' : '',
+    sxaStyles,
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <div className={`component hero-banner broward-county-hero ${sxaStyles}`} id={id ? id : undefined}>
+    <div className={classes} id={id || undefined}>
+      {hasImage && (
+        <div className="broward-county-hero__media" aria-hidden={!isPageEditing}>
+          <NextImage
+            field={imageField}
+            className="broward-county-hero__img"
+            width={1920}
+            height={1080}
+            sizes="100vw"
+          />
+        </div>
+      )}
+      <div className="broward-county-hero__overlay" aria-hidden />
       <div className="container container-wide">
         <div className="glass-panel broward-county-hero__panel">
           <h6 className="eyebrow-accent">
-            <Text field={props.fields.Tagline} />
+            <Text field={props.fields?.Tagline} />
           </h6>
           <h1 className="display-2 fw-bold">
-            <Text field={props.fields.Title} />
+            <Text field={props.fields?.Title} />
           </h1>
           <div className="rich-content mb-4">
-            <RichText field={props.fields.Text} />
+            <RichText field={props.fields?.Text} />
           </div>
           <div className="btn-array pt-3 pb-2">
             {(isPageEditing || props.fields?.Cta1?.value?.href) && (
