@@ -873,7 +873,7 @@ const GuidedPathView = ({ fields, params }: GuidedPathProps): JSX.Element => {
     (signal: AbortSignal) =>
       beginDemo(signal, async (sig) => {
         await runThroughIncome(sig, DEMO_SCENARIO_1);
-        await sleep(500, sig);
+        await sleep(3000, sig);
         await goTo('form-heart', true);
         await sleep(400, sig);
         await typeText(DEMO_SCENARIO_1.heart.name, (v) => setHeartForm((h) => ({ ...h, name: v })), sig);
@@ -897,7 +897,7 @@ const GuidedPathView = ({ fields, params }: GuidedPathProps): JSX.Element => {
     (signal: AbortSignal) =>
       beginDemo(signal, async (sig) => {
         await runThroughIncome(sig, DEMO_SCENARIO_2);
-        await sleep(500, sig);
+        await sleep(3000, sig);
         await goTo('form-cancer', true);
         await sleep(400, sig);
         await typeText(DEMO_SCENARIO_2.cancer.name, (v) => setCancerForm((c) => ({ ...c, name: v })), sig);
@@ -919,7 +919,7 @@ const GuidedPathView = ({ fields, params }: GuidedPathProps): JSX.Element => {
     (signal: AbortSignal) =>
       beginDemo(signal, async (sig) => {
         await runThroughIncome(sig, DEMO_SCENARIO_3);
-        await sleep(500, sig);
+        await sleep(3000, sig);
         await goTo('form-other', true);
         await sleep(400, sig);
         await typeText(DEMO_SCENARIO_3.other.name, (v) => setOtherForm((o) => ({ ...o, name: v })), sig);
@@ -1053,7 +1053,7 @@ const GuidedPathView = ({ fields, params }: GuidedPathProps): JSX.Element => {
                           type="text"
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
-                          placeholder="Street, city, ZIP"
+                          placeholder="Street, City, ZIP - THIS SITE DOES NOT ACTIVELY LOOKUP ADDRESSES, any value is considered a valid county address"
                           autoComplete="street-address"
                         />
                       </label>
