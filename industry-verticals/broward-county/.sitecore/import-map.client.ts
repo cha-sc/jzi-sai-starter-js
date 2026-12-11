@@ -8,7 +8,7 @@ import {
 } from '@sitecore-content-sdk/nextjs/codegen';
 // end of built-in imports
 
-import { useEffect, useState, Suspense, useCallback, useMemo, useRef } from 'react';
+import { useEffect, useState, Suspense, useCallback, useMemo, useRef, useId } from 'react';
 import React from 'react';
 import { getSiteThemeClass } from 'lib/site-theme';
 import { jsx, jsxs, Fragment } from 'react/jsx-runtime';
@@ -53,6 +53,7 @@ const importMap = [
       { name: 'useCallback', value: useCallback },
       { name: 'useMemo', value: useMemo },
       { name: 'useRef', value: useRef },
+      { name: 'useId', value: useId },
       { name: 'default', value: React },
     ]
   },
