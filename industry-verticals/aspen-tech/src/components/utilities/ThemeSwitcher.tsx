@@ -6,15 +6,9 @@ export const Default = (): JSX.Element => {
   const [isSystemDark, setIsSystemDark] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-
-    if (mq.matches) {
-      setIsSystemDark(true);
-    }
-
-    mq.addEventListener('change', (evt) => {
-      setIsSystemDark(evt.matches);
-    });
+    // AspenTech’s public site is light; keep the demo on the light palette at desktop widths.
+    setIsSystemDark(false);
+    document.body.classList.remove('dark');
   }, []);
 
   useEffect(() => {

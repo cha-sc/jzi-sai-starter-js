@@ -185,9 +185,7 @@ export const AspenTech = (props: FooterProps): JSX.Element => {
       <div className="ft-at">
         <div className="ft-at__grid">
           <div className="ft-at__brand">
-            {props.fields?.Image1?.value?.src && (
-              <NextImage field={props.fields.Image1} width={180} height={48} />
-            )}
+            <img className="ft-at__logo" src="/aspentech-logo.svg" alt="AspenTech" width={180} height={40} />
           </div>
           {cols.map((col, i) => (
             <div key={i}>

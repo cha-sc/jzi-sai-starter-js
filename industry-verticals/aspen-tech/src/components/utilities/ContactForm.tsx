@@ -76,14 +76,23 @@ export const AspenTech = (props: ContactFormProps): JSX.Element => {
         {props.fields?.MessageLabel?.value && (
           <p className="cf-at__lead">{props.fields.MessageLabel.value}</p>
         )}
-        <form>
-          <input type="text" placeholder="Email" />
-          <input type="text" placeholder="Subject" />
+        <form
+          className="cf-at__actions"
+          action="https://www.aspentech.com/en/software-trial"
+          onSubmit={(event) => {
+            event.preventDefault();
+            window.location.href = 'https://www.aspentech.com/en/software-trial';
+          }}
+        >
           <input
-            type="submit"
-            value={props.fields?.ButtonLabel?.value}
-            className="button button-main"
+            className="cf-at__btn"
+            type="button"
+            value="Contact Us"
+            onClick={() => {
+              window.location.href = '/contact-us';
+            }}
           />
+          <input className="cf-at__btn" type="submit" value="Request Trial" />
         </form>
         <div className="cf-at__contacts">
           {props.fields?.EmailLabel?.value && (

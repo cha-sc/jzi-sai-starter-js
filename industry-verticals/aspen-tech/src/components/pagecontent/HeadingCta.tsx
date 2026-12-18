@@ -226,6 +226,8 @@ export const AspenTechMultiCta = (props: HeadingCtaProps): JSX.Element => {
     props.fields?.Link8,
     props.fields?.Link9,
   ].filter((l) => l?.value?.href);
+  const cta = [...links].reverse().find((l) => /learn more/i.test(String(l?.value?.text || '')));
+  const products = links.filter((l) => l !== cta);
 
   return (
     <div
@@ -239,19 +241,28 @@ export const AspenTechMultiCta = (props: HeadingCtaProps): JSX.Element => {
       )}
       <div className="hc-at-multi__layout">
         <div className="hc-at-multi__row">
-          {links.map((link, i) => (
-            <Link key={i} field={link as LinkField} className="button hc-at-multi__btn" />
+          {products.map((link, i) => (
+            <Link
+              key={i}
+              field={link as LinkField}
+              className={'hc-at-multi__btn' + (i === 0 ? ' is-active' : '')}
+            />
           ))}
         </div>
-        <div>
+        <div className="hc-at-multi__copy">
           {(props.fields?.Heading?.value || isPageEditing) && (
             <h2>
               <Text field={props.fields.Heading} />
             </h2>
           )}
           {chips.map((chip) => (
-            <p key={chip}>{chip}</p>
+            <p key={chip} className="hc-at-multi__check">
+              {chip}
+            </p>
           ))}
+          {(cta?.value?.href || isPageEditing) && cta && (
+            <Link field={cta as LinkField} className="hc-at-multi__cta" />
+          )}
         </div>
       </div>
     </div>

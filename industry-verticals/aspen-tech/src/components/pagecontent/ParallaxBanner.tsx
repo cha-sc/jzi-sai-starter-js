@@ -119,10 +119,26 @@ export const AspenTech = (props: ParallaxBannerProps) => {
       <div className="pb-at__inner">
         {(props.fields?.Title?.value || isPageEditing) && (
           <h1>
-            <Text field={props.fields.Title} />
-            {(props.fields?.Text?.value || isPageEditing) && <RichText field={props.fields.Text} />}
+            {isPageEditing ? (
+              <Text field={props.fields.Title} />
+            ) : (
+              (() => {
+                const title = String(props.fields.Title?.value || '');
+                const mark = 'AVA™';
+                const at = title.indexOf(mark);
+                if (at < 0) return title;
+                return (
+                  <>
+                    {title.slice(0, at + mark.length)}
+                    <br />
+                    {title.slice(at + mark.length).trim()}
+                  </>
+                );
+              })()
+            )}
           </h1>
         )}
+        {(props.fields?.Text?.value || isPageEditing) && <RichText field={props.fields.Text} />}
         {(isPageEditing || props.fields?.Link?.value?.href) && (
           <Link field={props.fields.Link} className="button button-main mt-3" />
         )}

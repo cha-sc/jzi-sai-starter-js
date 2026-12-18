@@ -156,27 +156,54 @@
 }
 
 .promo-cta-aspentech-hero {
-  .promo-cta-aspentech__title {
-    font-size: 4.625rem;
-    font-weight: 500;
-    max-width: 900px;
+  min-height: 532px;
+  text-align: left;
+
+  &::before {
+    background: linear-gradient(90deg, rgba(7, 17, 31, 0.55) 0%, rgba(7, 17, 31, 0.2) 55%, transparent 100%);
   }
 
   .promo-cta-aspentech__inner {
+    max-width: none;
+    padding: 2.5rem 2rem;
+  }
+
+  .promo-cta-aspentech__title {
     max-width: 900px;
+    text-align: left;
+  }
+
+  .promo-cta-aspentech__title-text,
+  .promo-cta-aspentech__title-text p {
+    display: block;
+    color: #ffffff;
+    font-size: 4.625rem;
+    font-weight: 500;
+    line-height: 1.15;
+    text-align: left;
+  }
+
+  .promo-cta-aspentech__text,
+  .promo-cta-aspentech__text p {
+    display: block;
+    max-width: 900px;
+    margin-top: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.45;
+    color: #ffffff;
+    text-align: left;
   }
 
   .promo-cta-aspentech__cta {
     background: #000000;
     border: 0;
+    border-left: 6px solid #0078c9;
     border-radius: 0;
-  }
-
-  .promo-cta-aspentech__title,
-  .promo-cta-aspentech__title p {
-    color: #ffffff;
-    font-size: 4.625rem;
-    font-weight: 500;
+    min-width: 255px;
+    min-height: 62px;
+    font-size: 1.625rem;
+    font-weight: 400;
   }
 }
 
@@ -208,7 +235,7 @@
   &__inner {
     position: relative;
     z-index: 1;
-    max-width: 1121px;
+    max-width: 1360px;
     margin: 0 auto;
     padding: 4.5rem 4.5rem;
   }
@@ -261,6 +288,6 @@
 }
 
 .promo-cta-aspentech.promo-cta-aspentech-hero {
-  background-color: #ffffff;
+  background-color: #07111f;
 }
 

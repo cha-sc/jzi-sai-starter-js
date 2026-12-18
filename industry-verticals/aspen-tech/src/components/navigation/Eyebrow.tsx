@@ -129,7 +129,7 @@ export const Default = (props: EyebrowProps): JSX.Element => {
             className="fixed inset-x-0 top-[150px] z-[50] bg-[#f5f5f5] px-6 py-10 shadow-sm"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mx-auto max-w-[1200px]">
+            <div className="mx-auto max-w-[1360px]">
               <PreviewSearch
                 isOpen={isSearchOpen}
                 setIsSearchOpen={setIsSearchOpen}
@@ -198,6 +198,7 @@ export const AspenTech = (props: EyebrowProps): JSX.Element => {
                 onClick={() => setIsSearchOpen(true)}
                 className="eyebrow-search"
               >
+                <span className="eyebrow-search__label">Search for...</span>
                 <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <circle cx="11" cy="11" r="7" strokeWidth="2" />
                   <path d="m16.25 16.25 4 4" strokeWidth="2" strokeLinecap="round" />
@@ -209,6 +210,12 @@ export const AspenTech = (props: EyebrowProps): JSX.Element => {
                 {eyebrowConfig.cta.label}
               </a>
             )}
+            <a className="eyebrow-mail" href="mailto:info@aspentech.com" aria-label="Email Us">
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <rect x="3" y="5" width="18" height="14" rx="1.5" strokeWidth="1.8" />
+                <path d="m4 7 8 6 8-6" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
             <div className="eyebrow-slot eyebrow-slot-right">
               <AppPlaceholder name="eyebrow-right" rendering={props.rendering} page={page} componentMap={props.componentMap} />
             </div>
@@ -222,16 +229,16 @@ export const AspenTech = (props: EyebrowProps): JSX.Element => {
             type="button"
             aria-label="Close search"
             onClick={() => setIsSearchOpen(false)}
-            className="fixed inset-x-0 bottom-0 top-[83px] z-[40] cursor-default bg-white/20 backdrop-blur-md"
+            className="fixed inset-x-0 bottom-0 top-[142px] z-[40] cursor-default bg-white/20 backdrop-blur-md"
           />
           <div
             id="site-search-panel"
             ref={searchPanelRef}
             role="search"
-            className="fixed inset-x-0 top-[83px] z-[50] bg-[#f5f5f5] px-6 py-10 shadow-sm"
+            className="fixed inset-x-0 top-[142px] z-[50] bg-[#f5f5f5] px-6 py-10 shadow-sm"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mx-auto max-w-[1200px]">
+            <div className="mx-auto max-w-[1148px]">
               <PreviewSearch isOpen={isSearchOpen} setIsSearchOpen={setIsSearchOpen} />
             </div>
           </div>

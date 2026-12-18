@@ -150,6 +150,11 @@ export const AspenTech = (props: CarouselComponentProps): JSX.Element => {
     return true;
   });
   const sxaStyles = `${props.params?.styles || ''}`;
+  const paragraphsOf = (html?: string) =>
+    String(html || '')
+      .split(/<\/p>/i)
+      .map((chunk) => chunk.replace(/<[^>]+>/g, '').trim())
+      .filter(Boolean);
 
   return (
     <section
@@ -194,11 +199,6 @@ export const AspenTech = (props: CarouselComponentProps): JSX.Element => {
                   />
                 ) : null}
                 <div className="carousel-aspentech__copy">
-                  {i > 0 && (
-                    <p className="carousel-aspentech__kicker">
-                      <Text field={item.fields.Title} />
-                    </p>
-                  )}
                   <h1 className="carousel-aspentech__title">
                     <Text field={item.fields.Title} />
                   </h1>
@@ -217,7 +217,14 @@ export const AspenTech = (props: CarouselComponentProps): JSX.Element => {
           })}
         </div>
         <ul className="carousel-aspentech__tabs" role="tablist">
-          {items.map((item, i) => (
+          {items.map((item, i) => {
+            const paras = paragraphsOf(item.fields?.Text?.value);
+            const tabTitle = paras[0] || item.fields?.Title?.value || '';
+            const tabText =
+              i === 0
+                ? item.fields?.Title?.value || paras[1] || ''
+                : paras[1] || item.fields?.Title?.value || '';
+            return (
             <li key={item.id || i} role="presentation">
               <div
                 role="tab"
@@ -229,15 +236,14 @@ export const AspenTech = (props: CarouselComponentProps): JSX.Element => {
                   if (e.key === 'Enter' || e.key === ' ') setIndex(i);
                 }}
               >
-                <h2 className="carousel-aspentech__tab-title">
-                  <Text field={item.fields.Title} />
-                </h2>
+                <h2 className="carousel-aspentech__tab-title">{tabTitle}</h2>
                 <div className="carousel-aspentech__tab-text">
-                  <RichText field={item.fields.Text} />
+                  <p>{tabText}</p>
                 </div>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <p className="carousel-aspentech__ticker">
           Emerson Advances Industrial AI Platform with New Agentic Capabilities{' '}

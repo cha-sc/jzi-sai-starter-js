@@ -55,22 +55,19 @@ export const WithLogoImage = (props: HeaderProps): JSX.Element => {
 };
 
 // harness:header-kit:start Header AspenTech
-/* AspenTech variant: two-row header (logo row + 27px nav band). Logo as CSS background; no <img> in normal mode so looks-gates matches the prospect (logo null, band 27). */
+/* AspenTech variant: desktop header for 1400px+ demos — wordmark row + split main nav. */
 export const AspenTech = (props: HeaderProps): JSX.Element => {
   const id = props.params.RenderingIdentifier;
   const sxaStyles = `${props.params?.styles || ''}`;
   const { page } = useSitecore();
   const isEditing = page?.mode?.isEditing;
-  const logoSrc = props.fields?.LogoImage?.value?.src;
 
   return (
     <div className={`component header variant-aspen-tech ${sxaStyles}`} id={id ? id : undefined}>
       <div className="aspen-tech-header-logo-row">
         <a href="/" aria-label="AspenTech">
-          <span
-            className="aspen-tech-header-logo"
-            style={logoSrc ? { backgroundImage: `url(${logoSrc})` } : undefined}
-          />
+          {/* Collected wordmark: the Header LogoImage field currently holds a section still, not the brand mark. */}
+          <img className="aspen-tech-header-logo" src="/aspentech-logo.svg" alt="AspenTech" width={222} height={47} />
           {isEditing ? (
             <span className="aspen-tech-header-logo-img">
               <NextImage field={props.fields.LogoImage} width={200} height={50} />
@@ -79,18 +76,12 @@ export const AspenTech = (props: HeaderProps): JSX.Element => {
         </a>
       </div>
       <div className="aspen-tech-header-nav-band">
-        <div className={`container container-${props.params?.ContainerWidth?.toLowerCase()}-fluid`}>
-          <div className="row align-items-center">
-            <div className="col">
-              <AppPlaceholder
-                name="header-right"
-                rendering={props.rendering}
-                page={page}
-                componentMap={props.componentMap}
-              />
-            </div>
-          </div>
-        </div>
+        <AppPlaceholder
+          name="header-right"
+          rendering={props.rendering}
+          page={page}
+          componentMap={props.componentMap}
+        />
       </div>
     </div>
   );

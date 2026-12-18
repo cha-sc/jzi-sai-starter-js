@@ -7,6 +7,6 @@ export const eyebrowConfig: {
 } = {
   "links": [],
   "phone": null,
-  "cta": null,
+  "cta": { "label": "Contact Us", "href": "/contact-us" },
   "search": true
 };

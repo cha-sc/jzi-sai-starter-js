@@ -247,14 +247,14 @@ export const AspenTechHero = (props: PromoCtaProps): JSX.Element => {
     >
       <div className="promo-cta-aspentech__inner">
         <h2 className="promo-cta-aspentech__title">
-          <span>
+          <span className="promo-cta-aspentech__title-text">
             <Text field={props.fields.Title} />
-          </span>{' '}
-          <RichText field={props.fields.Text} />
-          {(isPageEditing || props.fields?.Link?.value?.href) && (
-            <Link field={props.fields.Link} className="promo-cta-aspentech__cta" />
-          )}
+          </span>
+          <RichText className="promo-cta-aspentech__text" field={props.fields.Text} />
         </h2>
+        {(isPageEditing || props.fields?.Link?.value?.href) && (
+          <Link field={props.fields.Link} className="promo-cta-aspentech__cta" />
+        )}
       </div>
     </div>
   );

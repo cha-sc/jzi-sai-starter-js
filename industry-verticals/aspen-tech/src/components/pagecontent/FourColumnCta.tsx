@@ -163,7 +163,7 @@ export const AspenTech = (props: FourColumnCtaProps): JSX.Element => {
             </h2>
           )}
           {(fields.Image2?.value?.src || isPageEditing) && (
-            <NextImage field={fields.Image2} width={538} height={160} />
+            <NextImage field={fields.Image2} width={640} height={420} />
           )}
           {(fields.Title3?.value || isPageEditing) && (
             <h2 className="fcc-at__title fcc-at__title--sub">
@@ -177,12 +177,12 @@ export const AspenTech = (props: FourColumnCtaProps): JSX.Element => {
               {(card.image?.value?.src || isPageEditing) && (
                 <NextImage field={card.image} width={460} height={242} />
               )}
-              {(card.link?.value?.href || isPageEditing) && <Link field={card.link} />}
               {(card.title?.value || isPageEditing) && (
                 <h3>
                   <Text field={card.title} />
                 </h3>
               )}
+              {(card.link?.value?.href || isPageEditing) && <Link field={card.link} />}
             </div>
           ))}
         </div>
@@ -199,10 +199,28 @@ export const AspenTechStacked = (props: FourColumnCtaProps): JSX.Element => {
   const sxaStyles = `${props.params?.styles || ''}`;
   const fields = props.fields || ({} as Fields);
   const rows = [
-    { image: fields.Image1, kicker: fields.Title1, title: fields.Title2, text: fields.Text2, link: fields.Link2 },
-    { image: fields.Image2, kicker: fields.Title3, title: fields.Title3, text: fields.Text3, link: fields.Link3 },
-    { image: fields.Image3, kicker: fields.Title4, title: fields.Title4, text: fields.Text4, link: fields.Link4 },
-  ].filter((c) => c.title?.value || c.kicker?.value || c.image?.value?.src);
+    {
+      image: fields.Image1,
+      kicker: fields.Title1,
+      title: fields.Title2,
+      text: fields.Text2,
+      link: fields.Link2,
+    },
+    {
+      image: fields.Image2,
+      kicker: fields.Title3,
+      titleText: fields.Link3?.value?.text,
+      text: fields.Text3,
+      link: fields.Link3,
+    },
+    {
+      image: fields.Image3,
+      kicker: fields.Title4,
+      titleText: fields.Link4?.value?.text,
+      text: fields.Text4,
+      link: fields.Link4,
+    },
+  ].filter((c) => c.title?.value || c.titleText || c.kicker?.value || c.image?.value?.src);
 
   return (
     <div
@@ -219,7 +237,7 @@ export const AspenTechStacked = (props: FourColumnCtaProps): JSX.Element => {
                 style={mediaSrc ? { backgroundImage: `url("${mediaSrc}")` } : undefined}
               />
             )}
-            <div>
+            <div className="fcc-at-stacked__copy">
               {(row.kicker?.value || isPageEditing) && (
                 <h2 className="fcc-at-stacked__heading">
                   <Text field={row.kicker} />
@@ -230,22 +248,52 @@ export const AspenTechStacked = (props: FourColumnCtaProps): JSX.Element => {
                   <Text field={row.title} />
                 </h2>
               )}
+              {row.titleText && row.titleText !== row.kicker?.value && (
+                <h2 className="fcc-at-stacked__sub">{row.titleText}</h2>
+              )}
+              {(row.text?.value || isPageEditing) && (
+                <p className="fcc-at-stacked__text">
+                  <Text field={row.text} />
+                </p>
+              )}
             </div>
           </>
         );
         return row.link && (row.link.value?.href || isPageEditing) ? (
-          <div className="fcc-at-stacked__row" key={i}>
-            <Link field={row.link} className="fcc-at-stacked__hit">
-              {body}
-            </Link>
-            {(row.text?.value || isPageEditing) && (
-              <Link field={row.link} className="fcc-at-stacked__more">
-                <Text field={row.text} />
-              </Link>
+          <div className="fcc-at-stacked__row fcc-at-stacked__hit" key={i}>
+            {(mediaSrc || isPageEditing) && (
+              <div
+                className="fcc-at-stacked__media"
+                style={mediaSrc ? { backgroundImage: `url("${mediaSrc}")` } : undefined}
+              />
             )}
+            <div className="fcc-at-stacked__copy">
+              <Link field={row.link} className="fcc-at-stacked__title-link">
+                {(row.kicker?.value || isPageEditing) && (
+                  <h2 className="fcc-at-stacked__heading">
+                    <Text field={row.kicker} />
+                  </h2>
+                )}
+                {(row.title?.value || isPageEditing) && row.title?.value !== row.kicker?.value && (
+                  <h2 className="fcc-at-stacked__sub">
+                    <Text field={row.title} />
+                  </h2>
+                )}
+                {row.titleText && row.titleText !== row.kicker?.value && (
+                  <h2 className="fcc-at-stacked__sub">{row.titleText}</h2>
+                )}
+              </Link>
+              {(row.text?.value || isPageEditing) && (
+                <Link field={row.link} className="fcc-at-stacked__text-link">
+                  <p className="fcc-at-stacked__text">
+                    <Text field={row.text} />
+                  </p>
+                </Link>
+              )}
+            </div>
           </div>
         ) : (
-          <div className="fcc-at-stacked__row" key={i}>
+          <div className="fcc-at-stacked__row fcc-at-stacked__hit" key={i}>
             {body}
           </div>
         );
@@ -265,7 +313,16 @@ export const AspenTechTrendingBlue = (props: FourColumnCtaProps): JSX.Element =>
     { image: fields.Image1, kicker: fields.Title2, title: fields.Text1, link: fields.Link1 },
     { image: fields.Image2, kicker: fields.Title3, title: fields.Text2, link: fields.Link2 },
     { image: fields.Image3, kicker: fields.Title4, title: fields.Text3, link: fields.Link3 },
-    { image: fields.Image4, kicker: fields.Title4, title: fields.Text4, link: fields.Link4 },
+    {
+      image: fields.Image4,
+      kicker:
+        fields.Title5 ||
+        (/webinar/i.test(String(fields.Link4?.value?.url || fields.Link4?.value?.href || ''))
+          ? { value: 'Live Webinar' }
+          : fields.Title4),
+      title: fields.Text4,
+      link: fields.Link4,
+    },
   ].filter((c) => c.title?.value || c.image?.value?.src);
 
   return (
@@ -321,8 +378,12 @@ export const AspenTechRelated = (props: FourColumnCtaProps): JSX.Element => {
     { image: fields.Image3, title: fields.Title4, text: fields.Text3 },
     { image: fields.Image4, title: fields.Title5, text: fields.Text4 },
     { image: fields.Image5, title: fields.Title6, text: fields.Text5 },
-    { image: fields.Image6, title: fields.Text6, text: fields.Text6 },
-  ].filter((c) => c.image?.value?.src || c.text?.value);
+    {
+      image: fields.Image6,
+      titleText: fields.Link6?.value?.text,
+      text: fields.Text6,
+    },
+  ].filter((c) => c.image?.value?.src || c.text?.value || ('title' in c && c.title?.value) || ('titleText' in c && c.titleText));
 
   return (
     <div
@@ -339,6 +400,12 @@ export const AspenTechRelated = (props: FourColumnCtaProps): JSX.Element => {
           <div className="fcc-at-rel__card" key={i}>
             {(card.image?.value?.src || isPageEditing) && (
               <NextImage field={card.image as ImageField} width={400} height={220} />
+            )}
+            {(('title' in card && card.title?.value) || ('titleText' in card && card.titleText) || isPageEditing) &&
+              (('title' in card && card.title?.value !== card.text?.value) || ('titleText' in card && Boolean(card.titleText))) && (
+              <p className="fcc-at-rel__card-title">
+                {'title' in card && card.title ? <Text field={card.title} /> : 'titleText' in card ? card.titleText : null}
+              </p>
             )}
             {(card.text?.value || isPageEditing) && (
               <p>
