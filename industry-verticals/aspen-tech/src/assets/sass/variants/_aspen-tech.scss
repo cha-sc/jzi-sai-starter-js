@@ -1,0 +1,609 @@
+// AspenTech client variants — measured colours only in --v-* (R15 / sitecore-create-demo-variants)
+
+.four-column-cta.variant-aspentech,
+.four-column-cta.variant-aspentech-stacked,
+.four-column-cta.variant-aspentech-trending,
+.four-column-cta.variant-aspentech-related {
+  --v-bg: #ffffff;
+  --v-heading: #111111;
+  --v-text: #333333;
+  --v-link: #0078c9;
+  background: var(--v-bg);
+  padding: 4.5rem 1.5rem;
+}
+
+.four-column-cta.variant-aspentech-stacked {
+  max-width: 691px;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+
+  .fcc-at-stacked__title {
+    color: var(--v-heading);
+    font-size: 3.75rem;
+    font-weight: 400;
+    margin: 0 0 2.5rem;
+    text-align: center;
+  }
+
+  .fcc-at-stacked__row {
+    display: block;
+    max-width: 691px;
+    margin: 0 auto 2.5rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fcc-at-stacked__hit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+    align-items: center;
+    grid-column: 1 / -1;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .fcc-at-stacked__more {
+    display: block;
+    margin: 1.25rem 0 0 42%;
+    max-width: 551px;
+    color: var(--v-text);
+    text-decoration: none;
+    font-size: 1.375rem;
+    font-weight: 300;
+    line-height: 1.2;
+  }
+
+  .fcc-at-stacked__media {
+    width: 100%;
+    height: 216px;
+    background-size: cover;
+    background-position: center;
+    display: block;
+  }
+
+  .fcc-at-stacked__heading {
+    color: var(--v-heading);
+    font-size: 3.75rem;
+    font-weight: 300;
+    margin: 0 0 0.75rem;
+  }
+
+  .fcc-at-stacked__sub {
+    color: var(--v-heading);
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin: 0 0 0.75rem;
+  }
+
+  .fcc-at-stacked__text {
+    color: var(--v-text);
+    font-size: 1.05rem;
+    line-height: 1.5;
+  }
+}
+
+.four-column-cta.variant-aspentech {
+  padding-top: 3.125rem;
+
+  .fcc-at__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 2.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .fcc-at__left {
+    padding-top: 9rem;
+  }
+
+  .fcc-at__title {
+    color: #000000;
+    font-size: 2.25rem;
+    font-weight: 900;
+    margin: 0 0 1.25rem;
+    text-align: center;
+  }
+
+  .fcc-at__left img {
+    display: block;
+    width: 538px;
+    max-width: 100%;
+    height: 160px;
+    object-fit: cover;
+    margin: 0 auto 1.25rem;
+  }
+
+  .fcc-at__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5.5rem;
+  }
+
+  .fcc-at__card {
+    position: relative;
+  }
+
+  .fcc-at__card img {
+    width: 100%;
+    height: 242px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fcc-at__card h3 {
+    color: var(--v-heading);
+    font-size: 1.625rem;
+    font-weight: 700;
+    margin: 0.85rem 0 0.4rem;
+  }
+
+  .fcc-at__card a {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 6.75rem;
+    height: 8.4rem;
+    color: #ffffff;
+    text-decoration: none;
+  }
+}
+
+.four-column-cta.variant-aspentech-trending {
+  --v-bg: #0078c9;
+  --v-heading: #ffffff;
+  --v-text: #ffffff;
+  background: var(--v-bg);
+  color: #ffffff;
+
+  .fcc-at-trend__title {
+    color: var(--v-heading);
+    font-size: 5rem;
+    font-weight: 400;
+    margin: 0 0 2.5rem;
+  }
+
+  .fcc-at-trend__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.75rem;
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .fcc-at-trend__card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fcc-at-trend__kicker {
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0.85rem 0 0.4rem;
+  }
+
+  .fcc-at-trend__card p,
+  .fcc-at-trend__card a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .fcc-at-trend__hit {
+    display: block;
+    padding-top: 4.5rem;
+  }
+
+  .fcc-at-trend__hit h3 {
+    margin: 0 0 0.4rem;
+  }
+
+  .fcc-at-trend__bar {
+    display: block;
+    width: 100%;
+    height: 80px;
+    margin-top: 2rem;
+  }
+}
+
+.four-column-cta.variant-aspentech-related {
+  .fcc-at-rel__title {
+    color: #000000;
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .fcc-at-rel__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .fcc-at-rel__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 205px;
+    background: #0078c9;
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .fcc-at-rel__card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .fcc-at-rel__card h3 {
+    font-size: 1.05rem;
+    margin: 0.75rem 0 0.4rem;
+  }
+}
+
+.contact-form.variant-aspentech {
+  --v-bg: #ffffff;
+  --v-heading: #000000;
+  --v-text: #0078c9;
+  background: var(--v-bg);
+  padding: 4.5rem 1.5rem 5rem;
+  position: relative;
+
+  .cf-at__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  .cf-at {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    color: var(--v-heading);
+    font-size: 5rem;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+  }
+
+  .cf-at__lead {
+    color: var(--v-text);
+    font-size: 1.75rem;
+    margin: 0 0 2rem;
+  }
+
+  form {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 36rem;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid #cccccc;
+  }
+
+  .button-main {
+    background: #0078c9;
+    color: #ffffff;
+    border: 0;
+    padding: 0.85rem 1.5rem;
+    width: fit-content;
+  }
+}
+
+.footer.variant-aspentech {
+  --v-bg: #003062;
+  --v-heading: #ffffff;
+  --v-text: #ffffff;
+  background: var(--v-bg);
+  color: var(--v-text);
+  padding: 3rem 1.5rem 2rem;
+
+  .ft-at {
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  .ft-at__grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1fr;
+    gap: 2rem;
+  }
+
+  h2 {
+    color: var(--v-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+  }
+
+  a,
+  p {
+    color: var(--v-text);
+    text-decoration: none;
+  }
+
+  .ft-at__copy {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+.parallax-banner.variant-aspentech {
+  --v-heading: #ffffff;
+  position: relative;
+  min-height: 420px;
+  background: #ffffff center / cover no-repeat;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+
+  .pb-at__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    width: 100%;
+  }
+
+  h1,
+  h2 {
+    color: var(--v-heading);
+    font-size: 4.625rem;
+    font-weight: 500;
+    margin: 0 0 1rem;
+  }
+
+  video,
+  .pb-at__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.parallax-banner.variant-aspentech.variant-aspentech-light {
+  --v-heading: #0078c9;
+  background-color: #ffffff;
+  color: #333333;
+  min-height: 0;
+
+  .pb-at__inner {
+    max-width: 1170px;
+  }
+
+  h1,
+  h2 {
+    color: #0078c9;
+    font-size: 1.875rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  p,
+  .pb-at__inner {
+    color: #333333;
+  }
+}
+
+.parallax-banner.variant-aspentech.variant-aspentech-video {
+  background: #ffffff;
+  background-color: #ffffff;
+  color: #333333;
+  min-height: 520px;
+
+  .pb-at__split {
+    display: grid;
+    grid-template-columns: minmax(0, 370px) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+    max-width: 1170px;
+    margin: 0 auto;
+    padding: 8.125rem 8.4375rem;
+  }
+
+  .pb-at__inner {
+    max-width: 370px;
+    color: #333333;
+  }
+
+  .pb-at__lead,
+  p {
+    color: #333333;
+    font-size: 1.5625rem;
+    font-weight: 400;
+    margin: 0 0 1rem;
+  }
+
+  .pb-at__video-inline {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.heading-cta.variant-aspentech,
+.heading-cta.variant-aspentech-brand,
+.heading-cta.variant-aspentech-multi {
+  padding: 2.5rem 1.5rem;
+}
+
+.heading-cta.variant-aspentech-brand {
+  --v-bg: #0078c9;
+  --v-heading: #ffffff;
+  background: var(--v-bg);
+  text-align: center;
+
+  h2 {
+    color: var(--v-heading);
+    font-size: 1.875rem;
+    font-weight: 400;
+    max-width: 864px;
+    margin: 0 auto;
+  }
+}
+
+.heading-cta.variant-aspentech-multi {
+  --v-heading: #333333;
+  background: #e7f1f8;
+  color: #000000;
+
+  h2 {
+    color: var(--v-heading);
+    font-size: 2.5rem;
+    margin: 0 0 1.5rem;
+  }
+
+  p {
+    margin: 1.75rem 0;
+    font-size: 1.5rem;
+    color: #000000;
+  }
+
+  .hc-at-multi__row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .hc-at-multi__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+  }
+
+  a,
+  .hc-at-multi__btn {
+    display: inline-flex;
+    padding: 0.7rem 1.1rem;
+    background: #ffffff;
+    color: #0078c9;
+    border: 1px solid #0078c9;
+    text-decoration: none;
+  }
+}
+
+.app-promo.variant-aspentech,
+.app-promo.variant-aspentech-image-left,
+.app-promo.variant-aspentech-image-right {
+  --v-heading: #0078c9;
+  --v-text: #000000;
+  background: #ffffff;
+  padding: 3.5rem 1.5rem;
+
+  .ap-at {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  h2,
+  .ap-at__title {
+    color: var(--v-heading);
+    font-size: 2.125rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+  }
+
+  .ap-at__text {
+    color: var(--v-text);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+.app-promo.variant-aspentech-image-left .ap-at {
+  direction: ltr;
+}
+
+.two-column-cta.variant-aspentech {
+  --v-heading: #0078c9;
+  background: #ffffff;
+  padding: 3rem 1.5rem;
+
+  .tc-at {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    color: var(--v-heading);
+    font-size: 1.25rem;
+    margin: 0.85rem 0 0.5rem;
+  }
+
+  a {
+    color: #0078c9;
+  }
+
+  img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+}
+
+.comparison.variant-aspentech {
+  background: #ffffff;
+  padding: 3rem 1.5rem;
+
+  .cmp-at {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1170px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    color: #0078c9;
+    font-size: 1.5rem;
+  }
+}
+
+.article-list.variant-aspentech {
+  background: #ffffff;
+  padding: 3rem 1.5rem;
+}

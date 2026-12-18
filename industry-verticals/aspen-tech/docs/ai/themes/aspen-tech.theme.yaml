@@ -1,0 +1,100 @@
+client:
+  name: "AspenTech"
+  sourceUrl: "https://www.aspentech.com/en"
+  extractedAt: "2026-12-17"
+  extractedBy: "site-scraper.mjs + SE interview"
+
+colors:
+  primary: "#0078c9"
+  primaryForeground: "#ffffff"
+  secondary: "#003062"
+  secondaryForeground: "#ffffff"
+  accent: "#ffc425"
+  accentForeground: "#111111"
+  background: "#e7f1f8"
+  foreground: "#333333"
+  muted: "#f4ffff"
+  mutedForeground: "#333333"
+  headerBackground: "#0078c9"
+  headerForeground: "#ffffff"
+  footerBackground: "#003062"
+  footerForeground: "#ffffff"
+  border: "#dddddd"
+  ring: "#0078c9"
+  extra:
+    - { name: "heroDark", hex: "#140101" }
+    - { name: "ctaDark", hex: "#07111f" }
+
+typography:
+  headingFamily: "Lato"
+  headingWeight: "700"
+  bodyFamily: "Lato"
+  bodyWeight: "400"
+  monoFamily: ""
+  googleFontsUrl: "https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap"
+  scale:
+    hero: "43.2px"
+    h1: "43.2px"
+    h2: "36px"
+    h3: "24px"
+    body: "16px"
+    small: "14px"
+  headingTransform: "none"
+  letterSpacing: "normal"
+  lineHeight: "1.5"
+
+spacing:
+  density: "comfortable"
+  sectionGap: "0"
+  containerMaxWidth: "1188px"
+  containerPadding: "72px"
+
+shape:
+  borderRadius: "0px"
+  buttonRadius: "0px"
+  cardRadius: "0px"
+  imageRadius: "0px"
+  shadowStyle: "none"
+  borderStyle: "sharp"
+
+tone:
+  overall: "industrial, technical, AI-forward"
+  colorMode: "light"
+  contrast: "high"
+  imagery: "industrial photography, abstract data visuals, product UI"
+  heroStyle: "dark full-bleed video/slider with side tabs"
+  cardStyle: "chevron-cropped imagery, flat no-shadow"
+  navStyle: "two-row blue header, white links, search + Contact Us"
+
+siteThemeScss: |
+  body.site-aspen-tech, .site-aspen-tech {
+    --text-body: #333333;
+    --text-body-inverted: #ffffff;
+    --text-colored: #0078c9;
+    --text-footer: #ffffff;
+    --text-accent: #ffc425;
+    --bg-body: #e7f1f8;
+    --bg-footer: #003062;
+    --bg-main: #ffffff;
+    --bg-main-alt: #f4ffff;
+    --bg-color: #e7f1f8;
+    --bg-saturated: #0078c9;
+    --bg-accent: #ffc425;
+    --border-color: #dddddd;
+    --hr-color: #dddddd;
+    --roundness: 0px;
+  }
+  body.site-aspen-tech.dark, .dark .site-aspen-tech {
+    --text-body: #ffffff;
+    --text-body-inverted: #111111;
+    --bg-body: #07111f;
+    --bg-main: #140101;
+  }
+
+extraction:
+  confidence: "medium"
+  method: "site-scraper on aspentech.com/en + section-capture colours"
+  notes:
+    - "Header height measurement flaky (logo band); visual header-reference.png used for two-row layout"
+    - "Lato from live computed styles; proprietary brand fonts not required"
+    - "Accent yellow #ffc425 from hero eyebrow and active carousel tab"

@@ -1,0 +1,387 @@
+@import 'src/assets/sass/abstracts/vars';
+
+.carousel {
+  padding: 0;
+
+  @include media-breakpoint-down(md) {
+    background-color: var(--bg-main-alt);
+  }
+
+  .carousel-indicators {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    padding-left: 0; // override <ol> default
+    // Use the .carousel-control's width as margin so we don't overlay those
+    margin-right: 3rem;
+    margin-left: 3rem;
+    list-style: none;
+    z-index: 0;
+    cursor: pointer;
+
+    li {
+      position: relative;
+      flex: 0 1 auto;
+      width: $carousel-indicator-width;
+      height: $carousel-indicator-height;
+      margin-right: $carousel-indicator-spacer;
+      margin-left: $carousel-indicator-spacer;
+      text-indent: -999px;
+      background-color: $carousel-indicator-active-bg;
+      opacity: 0.5;
+
+      // Use pseudo classes to increase the hit area by 10px on top and bottom.
+      &::before {
+        position: absolute;
+        top: -10px;
+        left: 0;
+        display: inline-block;
+        width: 100%;
+        height: 10px;
+        content: '';
+      }
+
+      &::after {
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        display: inline-block;
+        width: 100%;
+        height: 10px;
+        content: '';
+      }
+    }
+
+    .active {
+      opacity: 1;
+    }
+  }
+
+  .carousel-control-next,
+  .carousel-control-prev {
+    width: 3rem;
+
+    @include media-breakpoint-down(md) {
+      display: none;
+    }
+  }
+
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    color: $carousel-indicator-active-bg;
+    background-image: none;
+  }
+
+  .carousel-item {
+    bottom: unset;
+    text-align: left;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+
+    .active {
+      display: flex;
+    }
+
+    @include media-breakpoint-up(md) {
+      height: 41em;
+
+      img {
+        min-height: 25rem;
+        /* stylelint-disable */
+        mask-image: linear-gradient(
+          to left,
+          rgba(255, 255, 255, 0.2) 10%,
+          rgba(255, 255, 255, 1) 100%
+        );
+        /* stylelint-enable */
+      }
+
+      video {
+        min-height: 25rem;
+        /* stylelint-disable */
+        mask-image: linear-gradient(
+          to left,
+          rgba(255, 255, 255, 0.2) 10%,
+          rgba(255, 255, 255, 1) 100%
+        );
+        /* stylelint-enable */
+      }
+    }
+
+    .side-content {
+      z-index: 1;
+      padding: 2rem $size-padding 3rem;
+
+      @include media-breakpoint-up(md) {
+        position: absolute;
+        width: 100%;
+        inset: 0;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        padding: 2rem 0;
+        top: 10px;
+      }
+
+      a {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+@import 'src/assets/sass/components/carousel/component-carousel-dark';
+
+// AspenTech hero carousel (dark stage, left copy, right tabs, yellow accents)
+.carousel-aspentech {
+  position: relative;
+  background: #140101;
+  color: #fff;
+  min-height: 640px;
+  overflow: hidden;
+
+  &__stage {
+    position: relative;
+    min-height: 640px;
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    width: 100%;
+    transition: transform 0.4s ease;
+  }
+
+  &__slide {
+    position: relative;
+    flex: 0 0 100%;
+    min-height: 640px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  &__media {
+    display: block;
+    width: 100%;
+    height: 640px;
+    object-fit: cover;
+  }
+
+  &__copy {
+    position: absolute;
+    left: 4.5rem;
+    top: 3.25rem;
+    max-width: 40rem;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__kicker {
+    color: #ffc425;
+    font-weight: 700;
+    font-size: 1.8rem;
+    line-height: 1.5;
+    margin: 0 0 0.75rem;
+    min-height: 2.7rem;
+  }
+
+  &__tabs {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 2;
+    width: 432px;
+    background: #000000;
+    padding: 18.6rem 2rem 2rem;
+    list-style: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__title {
+    color: #fff;
+    font-size: 2.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+  }
+
+  &__body {
+    max-width: 36rem;
+    color: #fff;
+
+    // Live site uses a yellow lead line above the body; first paragraph is the accent
+    > p:first-child,
+    > div > p:first-child {
+      color: #ffc425;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      color: #fff;
+    }
+  }
+
+  &__slide:first-child &__copy {
+    min-height: 22rem;
+  }
+
+  &__slide:first-child &__body p:first-child {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 36rem;
+  }
+
+  &__slide:first-child &__title {
+    position: absolute;
+    top: 4.4rem;
+    left: 0;
+    max-width: 40rem;
+  }
+
+  &__slide:first-child &__body p:last-child {
+    position: absolute;
+    top: 12.6rem;
+    left: 0;
+    max-width: 36rem;
+  }
+
+  &__slide:first-child &__cta {
+    position: absolute;
+    top: 20.6rem;
+    left: 0;
+  }
+
+  &__slide:not(:first-child) &__cta {
+    position: absolute;
+    top: 17.2rem;
+    left: 0;
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+    padding: 0.85rem 1.75rem;
+    border: 2px solid #fff;
+    color: #fff !important;
+    text-decoration: none !important;
+    font-weight: 700;
+    background: transparent;
+
+    &:hover {
+      background: #fff;
+      color: #140101 !important;
+    }
+  }
+
+  &__tab {
+    text-align: left;
+    width: 100%;
+    min-height: 0;
+    background: #000000;
+    border: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.25);
+    padding: 0.35rem 0.9rem 0.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+
+    &.is-active {
+      border-top-color: #ffc425;
+      color: #fff;
+      background: #000000;
+
+      .carousel-aspentech__tab-title {
+        color: #ffc425;
+      }
+    }
+  }
+
+  &__tab-title {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  &__tab-text {
+    display: block;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.75);
+    max-height: 1.35rem;
+    overflow: hidden;
+
+    p {
+      margin: 0;
+    }
+
+    p + p {
+      display: none;
+    }
+  }
+
+  &__ticker {
+    position: absolute;
+    left: 4.5rem;
+    bottom: 1.5rem;
+    z-index: 2;
+    margin: 0;
+    color: #fff;
+    font-size: 0.9rem;
+  }
+
+  &__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+
+    button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #fff;
+      background: transparent;
+      padding: 0;
+
+      &.is-active {
+        background: #ffc425;
+        border-color: #ffc425;
+      }
+    }
+  }
+
+  @media (max-width: 991px) {
+    &__overlay {
+      grid-template-columns: 1fr;
+      padding: 2rem 1.5rem 4rem;
+      align-content: end;
+    }
+
+    &__tabs {
+      display: none;
+    }
+  }
+}
